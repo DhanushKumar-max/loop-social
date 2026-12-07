@@ -1,0 +1,3227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOOP Social — Connect. Plan. Do Together.</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            loop: {
+              50: '#F5F3FF',
+              100: '#EDE9FE',
+              200: '#DDD6FE',
+              300: '#C4B5FD',
+              400: '#A78BFA',
+              500: '#8B5CF6',
+              600: '#7C3AED',
+              700: '#6D28D9',
+              800: '#5B21B6',
+              900: '#4C1D95',
+            }
+          },
+          boxShadow: {
+            'card': '0 4px 20px -2px rgba(109, 40, 217, 0.06)',
+            'float': '0 10px 25px -5px rgba(124, 58, 237, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Hide scrollbars on horizontal pill/story strips while keeping scroll functional */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Brand Infinity Loop Gradient */
+    .loop-gradient-bg {
+      background: linear-gradient(135deg, #4C1D95 0%, #7C3AED 45%, #EC4899 78%, #F97316 100%);
+    }
+
+    .loop-purple-btn {
+      background: linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%);
+    }
+    .loop-purple-btn:hover {
+      background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+    }
+
+    /* Smooth entry and micro-interaction animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popScale 0.28s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full bg-[#FAF9FE] dark:bg-[#12101C] text-slate-800 dark:text-slate-100 antialiased selection:bg-loop-200 selection:text-loop-900 transition-colors duration-200">
+
+  <!-- =======================================================================
+       STICKY GLOBAL NAVIGATION BAR
+  ======================================================================== -->
+  <header class="sticky top-0 z-30 w-full bg-white/95 dark:bg-[#181526]/95 backdrop-blur-md border-b border-loop-100 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2 sm:gap-3">
+
+      <!-- Left: LOOP Brand Logo -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-2 focus:outline-none group shrink-0">
+        <div class="flex items-center">
+          <span class="font-display font-extrabold text-2xl sm:text-[26px] tracking-tighter text-loop-900 dark:text-white">L</span>
+          <svg class="w-9 h-5 -mx-0.5" viewBox="0 0 64 32" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="loopGrad" x1="0" y1="0" x2="64" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4C1D95"/>
+                <stop offset="45%" stop-color="#7C3AED"/>
+                <stop offset="78%" stop-color="#EC4899"/>
+                <stop offset="100%" stop-color="#F97316"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 6C11.3726 6 6 11.3726 6 18C6 24.6274 11.3726 30 18 30C26 30 38 6 46 6C52.6274 6 58 11.3726 58 18C58 24.6274 52.6274 30 46 30C38 30 26 6 18 6Z" transform="translate(0 -2)" stroke="url(#loopGrad)" stroke-width="6.5" stroke-linecap="round"/>
+          </svg>
+          <span class="font-display font-extrabold text-2xl sm:text-[26px] tracking-tighter text-loop-900 dark:text-white">P</span>
+        </div>
+        <span class="hidden lg:inline-block text-xs font-semibold text-loop-600 dark:text-loop-300 bg-loop-50 dark:bg-loop-950/70 px-2.5 py-0.5 rounded-full border border-loop-200/70 dark:border-loop-800">
+          Connect. Plan. Do Together.
+        </span>
+      </button>
+
+      <!-- Center: Desktop & Tablet Navigation Tabs -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-loop-50/90 dark:bg-slate-800/80 p-1.5 rounded-2xl border border-loop-100 dark:border-slate-700/70">
+        <button onclick="navigateTo('home')" data-nav="home" class="top-nav-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="home" class="w-3.5 h-3.5"></i>
+          <span>Home</span>
+        </button>
+        <button onclick="navigateTo('explore')" data-nav="explore" class="top-nav-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+          <span>Explore</span>
+        </button>
+        <button onclick="navigateTo('loops')" data-nav="loops" class="top-nav-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i>
+          <span>Loop Plans</span>
+        </button>
+        <button onclick="navigateTo('profile')" data-nav="profile" class="top-nav-btn px-4 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="user" class="w-3.5 h-3.5"></i>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <!-- Right: Global Actions -->
+      <div class="flex items-center gap-1 sm:gap-2">
+        <!-- Create Post CTA (Desktop/Tablet) -->
+        <button onclick="openCreateModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl loop-purple-btn text-white text-xs font-bold shadow-sm transition">
+          <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+          <span>Create</span>
+        </button>
+
+        <!-- Quick Search -->
+        <button onclick="navigateTo('explore', true)" title="Search LOOP" class="p-2 rounded-full text-slate-700 dark:text-slate-200 hover:bg-loop-50 dark:hover:bg-slate-800 transition">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Notifications Bell -->
+        <button onclick="openInboxDrawer('notifications')" title="Notifications" class="relative p-2 rounded-full text-slate-700 dark:text-slate-200 hover:bg-loop-50 dark:hover:bg-slate-800 transition">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+          <span id="notif-badge" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-[#181526]"></span>
+        </button>
+
+        <!-- Messages Inbox -->
+        <button onclick="openInboxDrawer('messages')" title="Messages" class="relative p-2 rounded-full text-slate-700 dark:text-slate-200 hover:bg-loop-50 dark:hover:bg-slate-800 transition">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span id="msg-badge" class="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-loop-600 text-white text-[10px] font-bold flex items-center justify-center">1</span>
+        </button>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button onclick="toggleDarkMode()" title="Switch Light / Dark Mode" class="p-2 rounded-full text-slate-700 dark:text-amber-300 hover:bg-loop-50 dark:hover:bg-slate-800 transition">
+          <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Welcome / Auth Splash Trigger -->
+        <button onclick="openSplashModal()" title="Welcome / Sign In Screen" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-loop-50 dark:bg-slate-800 text-loop-700 dark:text-loop-300 border border-loop-200/70 dark:border-slate-700 text-xs font-semibold hover:bg-loop-100 transition">
+          <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+          <span>Auth</span>
+        </button>
+
+        <!-- Active User Profile Avatar -->
+        <button onclick="navigateTo('profile')" id="header-avatar-btn" title="Open My Profile" class="ml-0.5 w-9 h-9 rounded-full ring-2 ring-loop-500 overflow-hidden shrink-0">
+          <img id="header-avatar-img" src="" alt="Current User" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/6D28D9/FFFFFF?text=U'">
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN RESPONSIVE CONTENT AREA
+  ======================================================================== -->
+  <main class="max-w-3xl mx-auto px-3 sm:px-6 pt-4 pb-28 md:pb-12">
+
+    <!-- *********************************************************************
+         SCREEN 1: HOME FEED
+    ********************************************************************** -->
+    <section id="screen-home" class="animate-in space-y-4">
+
+      <!-- Stories & 5-Intent Quick Launcher Card -->
+      <div class="bg-white dark:bg-[#181526] rounded-3xl p-4 sm:p-5 shadow-card border border-loop-100/80 dark:border-slate-800">
+        <!-- Hidden file input triggered when tapping the "+" badge on Your Story -->
+        <input id="story-device-file-input" type="file" accept="image/*" onchange="handleStoryDeviceFile(event)" class="hidden">
+
+        <!-- Interest Stories Strip -->
+        <div id="stories-container" class="flex items-center gap-4 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- "What do you want to do today?" 5 Intent Shortcut Cards -->
+        <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="font-display font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200">What do you want to do today?</h2>
+            <span class="text-[11px] font-medium text-loop-600 dark:text-loop-400">Choose an intent</span>
+          </div>
+
+          <div class="grid grid-cols-5 gap-2 sm:gap-3">
+            <button onclick="openCreateModal('SHARE')" class="flex flex-col items-center p-2.5 sm:p-3 rounded-2xl bg-[#EDE9FE] dark:bg-purple-950/60 hover:scale-[1.03] active:scale-95 transition">
+              <div class="w-9 h-9 rounded-xl bg-white/85 dark:bg-purple-900/70 flex items-center justify-center text-[#7C3AED] dark:text-purple-300 shadow-xs mb-1.5">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-semibold text-purple-950 dark:text-purple-200">Share</span>
+            </button>
+
+            <button onclick="openCreateModal('ASK')" class="flex flex-col items-center p-2.5 sm:p-3 rounded-2xl bg-[#FEF3C7] dark:bg-amber-950/50 hover:scale-[1.03] active:scale-95 transition">
+              <div class="w-9 h-9 rounded-xl bg-white/85 dark:bg-amber-900/60 flex items-center justify-center text-[#D97706] dark:text-amber-300 shadow-xs mb-1.5">
+                <i data-lucide="help-circle" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-semibold text-amber-950 dark:text-amber-200">Ask</span>
+            </button>
+
+            <button onclick="openCreateModal('OFFER')" class="flex flex-col items-center p-2.5 sm:p-3 rounded-2xl bg-[#DCFCE7] dark:bg-emerald-950/50 hover:scale-[1.03] active:scale-95 transition">
+              <div class="w-9 h-9 rounded-xl bg-white/85 dark:bg-emerald-900/60 flex items-center justify-center text-[#16A34A] dark:text-emerald-300 shadow-xs mb-1.5">
+                <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-semibold text-emerald-950 dark:text-emerald-200">Offer</span>
+            </button>
+
+            <button onclick="openCreateModal('PLAN')" class="flex flex-col items-center p-2.5 sm:p-3 rounded-2xl bg-[#DBEAFE] dark:bg-blue-950/50 hover:scale-[1.03] active:scale-95 transition">
+              <div class="w-9 h-9 rounded-xl bg-white/85 dark:bg-blue-900/60 flex items-center justify-center text-[#2563EB] dark:text-blue-300 shadow-xs mb-1.5">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-semibold text-blue-950 dark:text-blue-200">Plan</span>
+            </button>
+
+            <button onclick="openCreateModal('LEARN')" class="flex flex-col items-center p-2.5 sm:p-3 rounded-2xl bg-[#F3E8FF] dark:bg-fuchsia-950/50 hover:scale-[1.03] active:scale-95 transition">
+              <div class="w-9 h-9 rounded-xl bg-white/85 dark:bg-fuchsia-900/60 flex items-center justify-center text-[#9333EA] dark:text-fuchsia-300 shadow-xs mb-1.5">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-semibold text-fuchsia-950 dark:text-fuchsia-200">Learn</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Intent Feed Filter Bar -->
+      <div class="sticky top-16 z-20 bg-[#FAF9FE]/95 dark:bg-[#12101C]/95 backdrop-blur-md py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="setFeedFilter('ALL')" data-feed-filter="ALL" class="feed-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-loop-700 text-white shadow-xs transition shrink-0">All Feed</button>
+        <button onclick="setFeedFilter('PLAN')" data-feed-filter="PLAN" class="feed-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition shrink-0">📅 Plans</button>
+        <button onclick="setFeedFilter('SHARE')" data-feed-filter="SHARE" class="feed-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition shrink-0">✨ Share</button>
+        <button onclick="setFeedFilter('ASK')" data-feed-filter="ASK" class="feed-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition shrink-0">❓ Ask</button>
+        <button onclick="setFeedFilter('OFFER')" data-feed-filter="OFFER" class="feed-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition shrink-0">🤝 Offer</button>
+        <button onclick="setFeedFilter('LEARN')" data-feed-filter="LEARN" class="feed-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition shrink-0">🎓 Learn</button>
+      </div>
+
+      <!-- Feed Posts Stream -->
+      <div id="feed-container" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- *********************************************************************
+         SCREEN 2: EXPLORE & DISCOVERY (Communities, Loops, & Intents)
+    ********************************************************************** -->
+    <section id="screen-explore" class="hidden animate-in space-y-6">
+      <div class="bg-white dark:bg-[#181526] rounded-3xl p-5 shadow-card border border-loop-100/80 dark:border-slate-800">
+        <h1 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white mb-3">Explore LOOP</h1>
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="explore-search-input" oninput="handleExploreSearch(this.value)" type="text" placeholder="Search people (@handle), communities, Loop plans, skills..." class="w-full pl-10 pr-9 py-3 rounded-2xl bg-loop-50/60 dark:bg-slate-800/80 border border-loop-100 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-loop-500">
+          <button id="clear-search-btn" onclick="clearExploreSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+            <i data-lucide="x-circle" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-2 mt-3.5 overflow-x-auto no-scrollbar">
+          <button onclick="setExploreCategory('All')" data-exp-cat="All" class="exp-cat-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-loop-700 text-white transition shrink-0">All</button>
+          <button onclick="setExploreCategory('Communities')" data-exp-cat="Communities" class="exp-cat-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-loop-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-loop-100 dark:border-slate-700 transition shrink-0">Communities</button>
+          <button onclick="setExploreCategory('Trending')" data-exp-cat="Trending" class="exp-cat-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-loop-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-loop-100 dark:border-slate-700 transition shrink-0">Trending</button>
+          <button onclick="setExploreCategory('Near Me')" data-exp-cat="Near Me" class="exp-cat-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-loop-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-loop-100 dark:border-slate-700 transition shrink-0">Near Me (Tirupati)</button>
+        </div>
+      </div>
+
+      <!-- Registered People Directory -->
+      <div>
+        <div class="flex items-center justify-between mb-3 px-1">
+          <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Registered People</h2>
+          <span id="registered-people-count" class="text-xs text-loop-600 dark:text-loop-400 font-semibold">2 registered</span>
+        </div>
+        <div id="explore-people-strip" class="flex items-stretch gap-3 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Trending Communities -->
+      <div>
+        <div class="flex items-center justify-between mb-3 px-1">
+          <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Trending Communities</h2>
+          <button onclick="showToast('Showing all active interest circles')" class="text-xs font-semibold text-loop-600 dark:text-loop-400 flex items-center gap-1 hover:underline">
+            <span>See all</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div id="communities-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Popular Loops -->
+      <div>
+        <div class="flex items-center justify-between mb-3 px-1">
+          <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Popular Loops</h2>
+          <button onclick="navigateTo('loops')" class="text-xs font-semibold text-loop-600 dark:text-loop-400 flex items-center gap-1 hover:underline">
+            <span>See all</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div id="popular-loops-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Skill Exchange & Open Questions Spotlight -->
+      <div>
+        <div class="flex items-center justify-between mb-3 px-1">
+          <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Skill Exchange & Open Questions</h2>
+          <span class="text-xs text-slate-400">Intent Discovery</span>
+        </div>
+        <div id="explore-intents-list" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- *********************************************************************
+         SCREEN 3: LOOP PLANS & MEMORY MERGE
+    ********************************************************************** -->
+    <section id="screen-loops" class="hidden animate-in space-y-4">
+      <div class="bg-white dark:bg-[#181526] rounded-3xl p-5 shadow-card border border-loop-100/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Loop Plans</h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Turn posts into coordinated meetups, checklists & shared memories</p>
+        </div>
+        <button onclick="openCreateModal('PLAN')" class="px-4 py-2.5 rounded-2xl loop-purple-btn text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>New Loop Plan</span>
+        </button>
+      </div>
+
+      <!-- Loop Status Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="setLoopsTabFilter('ALL')" data-loop-tab="ALL" class="loop-tab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-loop-700 text-white transition shrink-0">All Loops</button>
+        <button onclick="setLoopsTabFilter('JOINED')" data-loop-tab="JOINED" class="loop-tab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition shrink-0">My Joined</button>
+        <button onclick="setLoopsTabFilter('COMPLETED')" data-loop-tab="COMPLETED" class="loop-tab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition shrink-0">Completed & Memory Merge</button>
+      </div>
+
+      <!-- Loop Plan Cards Grid -->
+      <div id="loops-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- *********************************************************************
+         SCREEN 4: OWN USER PROFILE (Dhanush Kumar / Active Profile)
+    ********************************************************************** -->
+    <section id="screen-profile" class="hidden animate-in space-y-4">
+      <div class="bg-white dark:bg-[#181526] rounded-3xl p-5 sm:p-6 shadow-card border border-loop-100/80 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-1.5 border border-emerald-200/70 dark:border-emerald-800">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+            <span>Helpful Contributor • Top 5%</span>
+          </span>
+          <div class="flex items-center gap-2">
+            <button onclick="resetDemoData()" title="Reset all demo data to default" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Reset Demo</span>
+            </button>
+            <button onclick="openEditProfileModal()" title="Edit Profile & Avatar" class="p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-loop-50 dark:hover:bg-slate-800 transition">
+              <i data-lucide="settings" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center text-center">
+          <!-- Clickable Avatar with Quick Photo Edit Badge -->
+          <div class="relative group">
+            <button onclick="openEditProfileModal()" title="Change Profile Picture" class="block focus:outline-none">
+              <div class="w-24 h-24 rounded-full p-1 loop-gradient-bg shadow-md">
+                <img id="profile-avatar-img" src="" alt="Profile Avatar" class="w-full h-full rounded-full object-cover border-2 border-white dark:border-[#181526]" onerror="this.src='https://placehold.co/150x150/6D28D9/FFFFFF?text=DK'">
+              </div>
+              <span class="absolute bottom-0.5 right-0.5 w-7 h-7 rounded-full bg-loop-700 text-white flex items-center justify-center ring-2 ring-white dark:ring-[#181526] shadow-sm group-hover:scale-105 transition">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+              </span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5 mt-3">
+            <h1 id="profile-display-name" class="font-display font-extrabold text-xl text-slate-900 dark:text-white">Dhanush Kumar</h1>
+            <span class="w-5 h-5 rounded-full bg-blue-500 text-white inline-flex items-center justify-center" title="Verified Account">
+              <i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>
+            </span>
+          </div>
+          <p id="profile-username" class="text-xs font-medium text-slate-500 dark:text-slate-400">@dhanush_tech</p>
+          <p id="profile-bio" class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mt-2 max-w-md">Dream • Code • Create 🚀 | Building LOOP Social in Tirupati</p>
+
+          <!-- Interest Tags -->
+          <div id="profile-interests-list" class="flex flex-wrap justify-center gap-1.5 mt-3">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-3 w-full max-w-sm mt-5 py-3 px-2 rounded-2xl bg-loop-50/70 dark:bg-slate-800/60 border border-loop-100/80 dark:border-slate-700/70">
+            <div>
+              <div id="profile-posts-count" class="font-display font-extrabold text-lg text-slate-900 dark:text-white">2</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Posts</div>
+            </div>
+            <div class="border-x border-loop-200/70 dark:border-slate-700">
+              <div id="profile-followers-count" class="font-display font-extrabold text-lg text-slate-900 dark:text-white">1</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Followers</div>
+            </div>
+            <div>
+              <div id="profile-following-count" class="font-display font-extrabold text-lg text-slate-900 dark:text-white">1</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Following</div>
+            </div>
+          </div>
+
+          <!-- Edit Profile & New Person Actions -->
+          <div class="w-full max-w-sm flex items-center gap-2.5 mt-4">
+            <button onclick="openEditProfileModal()" class="flex-1 py-2.5 px-4 rounded-2xl loop-purple-btn text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5">
+              <i data-lucide="user-pen" class="w-3.5 h-3.5"></i>
+              <span>Edit Profile & Photo</span>
+            </button>
+            <button onclick="openRegisterAccountModal()" class="py-2.5 px-3.5 rounded-2xl bg-loop-100 hover:bg-loop-200/80 dark:bg-loop-900/60 dark:hover:bg-loop-900 text-loop-800 dark:text-loop-200 font-semibold text-xs transition flex items-center justify-center gap-1">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+              <span>New Person</span>
+            </button>
+          </div>
+          <div id="registered-accounts-switcher" class="hidden w-full max-w-sm mt-3 pt-3 border-t border-loop-100 dark:border-slate-800 text-left space-y-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Profile Sub-Tabs Card -->
+      <div class="bg-white dark:bg-[#181526] rounded-3xl overflow-hidden shadow-card border border-loop-100/80 dark:border-slate-800">
+        <div class="grid grid-cols-4 border-b border-loop-100 dark:border-slate-800">
+          <button onclick="setProfileTab('posts')" data-prof-tab="posts" class="prof-tab-btn py-3 text-xs font-bold text-loop-700 dark:text-loop-300 border-b-2 border-loop-700 transition">Posts</button>
+          <button onclick="setProfileTab('loops')" data-prof-tab="loops" class="prof-tab-btn py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 border-b-2 border-transparent transition">Loops</button>
+          <button onclick="setProfileTab('memories')" data-prof-tab="memories" class="prof-tab-btn py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 border-b-2 border-transparent transition">Memories</button>
+          <button onclick="setProfileTab('saved')" data-prof-tab="saved" class="prof-tab-btn py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 border-b-2 border-transparent transition">Saved</button>
+        </div>
+        <div id="profile-tab-content" class="p-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       RESPONSIVE MOBILE BOTTOM NAVIGATION BAR (Visible < md)
+  ======================================================================== -->
+  <nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 dark:bg-[#181526]/95 backdrop-blur-md border-t border-loop-100 dark:border-slate-800 px-3 pt-2 pb-3 flex items-center justify-around z-30">
+    <button onclick="navigateTo('home')" data-nav="home" class="bottom-nav-item flex flex-col items-center gap-0.5 text-loop-700 dark:text-loop-400 transition">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold">Home</span>
+    </button>
+
+    <button onclick="navigateTo('explore')" data-nav="explore" class="bottom-nav-item flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-loop-600 transition">
+      <i data-lucide="compass" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Explore</span>
+    </button>
+
+    <button onclick="openCreateModal()" aria-label="Create Post" class="-mt-6 w-[52px] h-[52px] rounded-full loop-purple-btn text-white shadow-float flex items-center justify-center hover:scale-105 active:scale-95 transition ring-4 ring-white dark:ring-[#181526]">
+      <i data-lucide="plus" class="w-6 h-6 stroke-[2.5]"></i>
+    </button>
+
+    <button onclick="navigateTo('loops')" data-nav="loops" class="bottom-nav-item flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-loop-600 transition">
+      <i data-lucide="calendar-heart" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Loops</span>
+    </button>
+
+    <button onclick="navigateTo('profile')" data-nav="profile" class="bottom-nav-item flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 hover:text-loop-600 transition">
+      <i data-lucide="user" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Profile</span>
+    </button>
+  </nav>
+
+  <!-- =======================================================================
+       MODAL B: EDIT PROFILE & LOCAL DEVICE AVATAR UPLOADER
+  ======================================================================== -->
+  <div id="edit-profile-modal" class="hidden fixed inset-0 bg-black/55 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5 animate-in">
+    <div class="bg-white dark:bg-[#181526] w-full max-w-md max-h-[90vh] rounded-3xl shadow-2xl border border-loop-100 dark:border-slate-700 flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <button onclick="closeEditProfileModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-700">Cancel</button>
+        <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Edit Profile & Photo</h2>
+        <button onclick="saveProfileEdits()" class="text-xs font-bold text-loop-700 dark:text-loop-300">Save</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto no-scrollbar p-5 space-y-4">
+        <div class="p-4 rounded-2xl bg-loop-50/80 dark:bg-slate-800/70 border border-loop-100 dark:border-slate-700 flex flex-col items-center text-center space-y-3">
+          <div class="w-24 h-24 rounded-full p-1 loop-gradient-bg shadow-md">
+            <img id="edit-avatar-preview" src="" alt="Avatar Preview" class="w-full h-full rounded-full object-cover border-2 border-white dark:border-[#181526]" onerror="this.src='https://placehold.co/150x150/6D28D9/FFFFFF?text=AV'">
+          </div>
+
+          <div class="w-full">
+            <label for="local-avatar-file-input" class="w-full py-2.5 px-4 rounded-xl loop-purple-btn text-white text-xs font-bold shadow-xs cursor-pointer inline-flex items-center justify-center gap-2 transition">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              <span>Choose Image from Device</span>
+            </label>
+            <input id="local-avatar-file-input" type="file" accept="image/*" capture="environment" onchange="handleLocalAvatarFile(event)" class="hidden">
+            <p id="avatar-upload-status" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Automatically updates your profile & all past posts</p>
+          </div>
+
+          <div class="w-full pt-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Or pick a quick avatar</div>
+            <div class="flex items-center justify-center gap-2">
+              <button type="button" onclick="setPreviewAvatar('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=250&q=80')" class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-transparent hover:ring-loop-600 transition">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Preset 1" class="w-full h-full object-cover">
+              </button>
+              <button type="button" onclick="setPreviewAvatar('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80')" class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-transparent hover:ring-loop-600 transition">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Preset 2" class="w-full h-full object-cover">
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Display Name</label>
+          <input id="edit-name-input" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-loop-50/70 dark:bg-slate-800 border border-loop-100 dark:border-slate-700 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Username</label>
+          <input id="edit-username-input" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-loop-50/70 dark:bg-slate-800 border border-loop-100 dark:border-slate-700 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Bio</label>
+          <textarea id="edit-bio-input" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-loop-50/70 dark:bg-slate-800 border border-loop-100 dark:border-slate-700 text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Interests (comma separated)</label>
+          <input id="edit-interests-input" type="text" placeholder="Angular, Photography, SunriseTreks" class="w-full px-3.5 py-2.5 rounded-xl bg-loop-50/70 dark:bg-slate-800 border border-loop-100 dark:border-slate-700 text-sm">
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-loop-50/70 dark:bg-slate-800/70 border border-loop-100 dark:border-slate-700 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-slate-800 dark:text-white">Private Account</div>
+            <div class="text-[11px] text-slate-500">Keep your personal profile & posts private</div>
+          </div>
+          <input id="edit-private-checkbox" type="checkbox" class="w-4 h-4 accent-loop-700 rounded">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL B2: NEW PERSON SELF-REGISTRATION (OWN PAGE & ACCESS)
+  ======================================================================== -->
+  <div id="register-account-modal" class="hidden fixed inset-0 bg-black/55 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5 animate-in">
+    <div class="bg-white dark:bg-[#181526] w-full max-w-md max-h-[90vh] rounded-3xl shadow-2xl border border-loop-100 dark:border-slate-700 flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <button onclick="closeRegisterAccountModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-700">Cancel</button>
+        <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Register New Person</h2>
+        <button onclick="createNewPersonAccount()" class="px-3 py-1 rounded-xl loop-purple-btn text-white text-xs font-bold shadow-xs">Create Page</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto no-scrollbar p-5 space-y-4">
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Registering creates a separate personal profile, feed, and Loop Plans for that person.
+        </p>
+
+        <div class="p-4 rounded-2xl bg-loop-50/80 dark:bg-slate-800/70 border border-loop-100 dark:border-slate-700 flex flex-col items-center text-center space-y-2.5">
+          <div class="w-20 h-20 rounded-full p-1 loop-gradient-bg shadow-md">
+            <img id="reg-avatar-preview" src="" alt="New User Avatar" class="w-full h-full rounded-full object-cover border-2 border-white dark:border-[#181526]" onerror="this.src='https://placehold.co/150x150/6D28D9/FFFFFF?text=NEW'">
+          </div>
+          <label for="reg-avatar-file-input" class="py-2 px-3.5 rounded-xl bg-loop-100 dark:bg-loop-900/60 text-loop-800 dark:text-loop-200 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Pick Photo from Device</span>
+          </label>
+          <input id="reg-avatar-file-input" type="file" accept="image/*" onchange="handleRegisterAvatarFile(event)" class="hidden">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Full Name *</label>
+          <input id="reg-name-input" type="text" placeholder="e.g., Karthik Rao" class="w-full px-3.5 py-2.5 rounded-xl bg-loop-50/70 dark:bg-slate-800 border border-loop-100 dark:border-slate-700 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Username *</label>
+          <input id="reg-username-input" type="text" placeholder="e.g., karthik_loops" class="w-full px-3.5 py-2.5 rounded-xl bg-loop-50/70 dark:bg-slate-800 border border-loop-100 dark:border-slate-700 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Bio</label>
+          <textarea id="reg-bio-input" rows="2" placeholder="Interests, city, or what you want to plan..." class="w-full px-3.5 py-2.5 rounded-xl bg-loop-50/70 dark:bg-slate-800 border border-loop-100 dark:border-slate-700 text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Interests (comma separated)</label>
+          <input id="reg-interests-input" type="text" placeholder="Coding, Trekking, Music" class="w-full px-3.5 py-2.5 rounded-xl bg-loop-50/70 dark:bg-slate-800 border border-loop-100 dark:border-slate-700 text-sm">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 1: CREATE POST ("What's your intent?" + Local Device Photo)
+  ======================================================================== -->
+  <div id="create-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5 animate-in">
+    <div class="bg-[#FAF9FE] dark:bg-[#12101C] w-full max-w-lg max-h-[90vh] rounded-3xl shadow-2xl border border-loop-100 dark:border-slate-800 flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-white dark:bg-[#181526] border-b border-loop-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <button onclick="closeCreateModal()" class="p-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Create Post</h2>
+        <button id="create-step-back-btn" onclick="resetCreateStep()" class="hidden text-xs font-semibold text-loop-600 dark:text-loop-400">Change Intent</button>
+        <div id="create-header-spacer" class="w-8"></div>
+      </div>
+
+      <div id="create-step-1" class="flex-1 overflow-y-auto no-scrollbar p-5 flex flex-col justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-xl text-center text-slate-900 dark:text-white mb-5">What's your intent?</h3>
+          <div class="space-y-3">
+            <button onclick="selectCreateIntent('SHARE')" data-intent-card="SHARE" class="intent-select-card w-full p-4 rounded-2xl bg-[#EDE9FE]/90 dark:bg-purple-950/60 border-2 border-transparent hover:border-purple-400 flex items-center gap-4 text-left transition">
+              <div class="w-12 h-12 rounded-2xl bg-purple-200/80 dark:bg-purple-900 flex items-center justify-center text-[#7C3AED] dark:text-purple-300 shrink-0">
+                <i data-lucide="send" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="font-display font-bold text-base text-slate-900 dark:text-white">Share</div>
+                <div class="text-xs text-slate-600 dark:text-slate-300">Share your moments with the world</div>
+              </div>
+            </button>
+
+            <button onclick="selectCreateIntent('ASK')" data-intent-card="ASK" class="intent-select-card w-full p-4 rounded-2xl bg-[#FEF3C7]/90 dark:bg-amber-950/50 border-2 border-transparent hover:border-amber-400 flex items-center gap-4 text-left transition">
+              <div class="w-12 h-12 rounded-2xl bg-amber-200/80 dark:bg-amber-900 flex items-center justify-center text-[#D97706] dark:text-amber-300 shrink-0">
+                <i data-lucide="help-circle" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="font-display font-bold text-base text-slate-900 dark:text-white">Ask</div>
+                <div class="text-xs text-slate-600 dark:text-slate-300">Get answers from the community</div>
+              </div>
+            </button>
+
+            <button onclick="selectCreateIntent('OFFER')" data-intent-card="OFFER" class="intent-select-card w-full p-4 rounded-2xl bg-[#DCFCE7]/90 dark:bg-emerald-950/50 border-2 border-transparent hover:border-emerald-400 flex items-center gap-4 text-left transition">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-200/80 dark:bg-emerald-900 flex items-center justify-center text-[#16A34A] dark:text-emerald-300 shrink-0">
+                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="font-display font-bold text-base text-slate-900 dark:text-white">Offer</div>
+                <div class="text-xs text-slate-600 dark:text-slate-300">Help, skills or services</div>
+              </div>
+            </button>
+
+            <button onclick="selectCreateIntent('PLAN')" data-intent-card="PLAN" class="intent-select-card w-full p-4 rounded-2xl bg-[#DBEAFE]/90 dark:bg-blue-950/50 border-2 border-transparent hover:border-blue-400 flex items-center gap-4 text-left transition">
+              <div class="w-12 h-12 rounded-2xl bg-blue-200/80 dark:bg-blue-900 flex items-center justify-center text-[#2563EB] dark:text-blue-300 shrink-0">
+                <i data-lucide="calendar-plus" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="font-display font-bold text-base text-slate-900 dark:text-white">Plan</div>
+                <div class="text-xs text-slate-600 dark:text-slate-300">Create an event or meetup</div>
+              </div>
+            </button>
+
+            <button onclick="selectCreateIntent('LEARN')" data-intent-card="LEARN" class="intent-select-card w-full p-4 rounded-2xl bg-[#F3E8FF]/90 dark:bg-fuchsia-950/50 border-2 border-transparent hover:border-fuchsia-400 flex items-center gap-4 text-left transition">
+              <div class="w-12 h-12 rounded-2xl bg-fuchsia-200/80 dark:bg-fuchsia-900 flex items-center justify-center text-[#9333EA] dark:text-fuchsia-300 shrink-0">
+                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="font-display font-bold text-base text-slate-900 dark:text-white">Learn</div>
+                <div class="text-xs text-slate-600 dark:text-slate-300">Share knowledge & learn together</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <button onclick="goToCreateForm()" class="w-full mt-5 py-3.5 rounded-2xl loop-purple-btn text-white font-display font-bold text-sm shadow-float flex items-center justify-center gap-2 transition">
+          <span>Next</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="create-step-2" class="hidden flex-1 overflow-y-auto no-scrollbar p-5 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: LOOP PLAN DETAIL & MEMORY MERGE
+  ======================================================================== -->
+  <div id="loop-detail-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5 animate-in">
+    <div class="bg-[#FAF9FE] dark:bg-[#12101C] w-full max-w-xl max-h-[90vh] rounded-3xl shadow-2xl border border-loop-100 dark:border-slate-800 flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 bg-white dark:bg-[#181526] border-b border-loop-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <button onclick="closeLoopDetail()" class="p-1.5 rounded-full text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Loop Plan</h2>
+        <button onclick="openSafetyModal('Loop Plan')" class="p-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="more-vertical" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="loop-detail-body" class="flex-1 overflow-y-auto no-scrollbar p-5 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <input id="memory-device-file-input" type="file" accept="image/*" onchange="handleMemoryDeviceFile(event)" class="hidden">
+
+  <!-- =======================================================================
+       MODAL 3: INBOX (PRIVATE MESSAGES & NOTIFICATIONS)
+  ======================================================================== -->
+  <div id="inbox-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5 animate-in">
+    <div class="bg-white dark:bg-[#181526] w-full max-w-lg h-[82vh] rounded-3xl shadow-2xl border border-loop-100 dark:border-slate-800 flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-loop-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <button onclick="closeInboxDrawer()" class="p-1.5 rounded-full text-slate-700 dark:text-slate-200 hover:bg-loop-50 dark:hover:bg-slate-800">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+          <h2 id="inbox-title" class="font-display font-extrabold text-lg text-slate-900 dark:text-white">Private Messages</h2>
+        </div>
+
+        <div class="flex items-center bg-loop-50 dark:bg-slate-800 p-1 rounded-xl">
+          <button onclick="switchInboxTab('messages')" id="tab-inbox-messages" class="px-3 py-1 rounded-lg text-xs font-semibold bg-loop-700 text-white transition">Chats</button>
+          <button onclick="switchInboxTab('notifications')" id="tab-inbox-notifications" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition">Notifications</button>
+        </div>
+      </div>
+
+      <div id="inbox-messages-view" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-2"></div>
+
+      <div id="inbox-chat-thread" class="hidden flex-1 flex flex-col overflow-hidden">
+        <div class="px-4 py-2.5 bg-loop-50/70 dark:bg-slate-800/60 border-b border-loop-100 dark:border-slate-800 flex items-center gap-2.5">
+          <button onclick="backToChatList()" class="text-xs font-semibold text-loop-700 dark:text-loop-300 flex items-center gap-1">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>All</span>
+          </button>
+          <img id="chat-thread-avatar" src="" alt="" class="w-8 h-8 rounded-full object-cover">
+          <div>
+            <div id="chat-thread-name" class="text-xs font-bold text-slate-900 dark:text-white"></div>
+            <div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">● Private Direct Chat</div>
+          </div>
+        </div>
+
+        <div id="chat-messages-scroll" class="flex-1 overflow-y-auto p-4 space-y-2.5 bg-[#FAF9FE] dark:bg-[#12101C]"></div>
+
+        <form onsubmit="sendChatMessage(event)" class="p-3 bg-white dark:bg-[#181526] border-t border-loop-100 dark:border-slate-800 flex items-center gap-2">
+          <input id="chat-reply-input" type="text" placeholder="Write a private message..." class="flex-1 px-4 py-2.5 rounded-full bg-loop-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-loop-500">
+          <button type="submit" class="p-2.5 rounded-full loop-purple-btn text-white shadow-xs">
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+
+      <div id="inbox-notifications-view" class="hidden flex-1 overflow-y-auto no-scrollbar p-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 4: COMMENTS & HELPFUL ANSWERS
+  ======================================================================== -->
+  <div id="comments-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5 animate-in">
+    <div class="bg-white dark:bg-[#181526] w-full max-w-lg max-h-[82vh] rounded-3xl flex flex-col shadow-2xl border border-loop-100 dark:border-slate-700 overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="comments-modal-title" class="font-display font-bold text-sm text-slate-900 dark:text-white">Notes & Answers</h3>
+        <button onclick="closeCommentsModal()" class="p-1.5 rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="comments-list-body" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <form onsubmit="submitPostComment(event)" class="p-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+        <input id="new-comment-input" type="text" placeholder="Add a note or helpful answer..." class="flex-1 px-4 py-2.5 rounded-full bg-loop-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-loop-500">
+        <button type="submit" class="px-4 py-2.5 rounded-full loop-purple-btn text-white text-xs font-semibold">Post</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 5: STORY VIEWER (Includes Delete Own Story Control)
+  ======================================================================== -->
+  <div id="story-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in">
+    <div class="bg-slate-950 w-full max-w-md rounded-3xl p-4 text-white border border-white/15 shadow-2xl space-y-3">
+      <div class="w-full h-1 bg-white/25 rounded-full overflow-hidden">
+        <div class="w-full h-full bg-white rounded-full"></div>
+      </div>
+      <div class="flex items-center justify-between">
+        <button id="story-author-trigger" type="button" onclick="closeStoryModal(); navigateTo('profile');" class="flex items-center gap-2.5 text-left group">
+          <img id="story-avatar" src="" alt="" class="w-9 h-9 rounded-full object-cover ring-2 ring-loop-400">
+          <div>
+            <div id="story-author" class="text-xs font-bold group-hover:underline"></div>
+            <div id="story-circle" class="text-[10px] text-white/75"></div>
+          </div>
+        </button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="closeStoryModal(); triggerStoryDeviceUpload();" title="Add New Story from Device" class="px-2.5 py-1 rounded-full bg-loop-600 hover:bg-loop-500 text-[11px] font-bold flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>New</span>
+          </button>
+          <button id="story-delete-own-btn" type="button" onclick="deleteOwnStory()" title="Delete Story" class="p-1.5 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white transition">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="closeStoryModal()" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden">
+        <img id="story-image" src="" alt="" class="w-full h-80 sm:h-96 object-cover">
+        <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+          <span id="story-tag-badge" class="hidden inline-block mb-1.5 px-2.5 py-0.5 rounded-full bg-loop-600/90 text-white text-[10px] font-bold"></span>
+          <p id="story-caption" class="text-sm font-medium leading-snug"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <input type="text" placeholder="Add a quick note to this story..." class="flex-1 px-4 py-2.5 rounded-full bg-white/15 border border-white/20 text-xs text-white placeholder:text-white/60 focus:outline-none">
+        <button type="button" onclick="showToast('Saved story reaction ❤️'); closeStoryModal();" class="p-2.5 rounded-full bg-loop-600 text-white">
+          <i data-lucide="heart" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 5B: STORY COMPOSER (Local Device Image + Caption + Topic Tags)
+  ======================================================================== -->
+  <div id="story-composer-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5 animate-in">
+    <div class="bg-white dark:bg-[#181526] w-full max-w-md max-h-[90vh] rounded-3xl shadow-2xl border border-loop-100 dark:border-slate-700 flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <button onclick="closeStoryComposerModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-700">Cancel</button>
+        <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Post to Your Story</h2>
+        <button onclick="publishStoryFromComposer()" class="px-3 py-1 rounded-xl loop-purple-btn text-white text-xs font-bold shadow-xs">Share Story</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto no-scrollbar p-5 space-y-4">
+        <div class="relative rounded-2xl overflow-hidden bg-slate-900 border border-loop-100 dark:border-slate-700">
+          <img id="story-composer-preview" src="" alt="Story preview" class="w-full h-64 object-cover">
+          <button type="button" onclick="triggerStoryFilePicker()" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-black/70 hover:bg-black/85 text-white text-xs font-semibold backdrop-blur-xs inline-flex items-center gap-1.5 transition">
+            <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+            <span>Change Photo</span>
+          </button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Optional Caption</label>
+          <input id="story-caption-input" type="text" placeholder="What's happening in your moment?" class="w-full px-3.5 py-2.5 rounded-xl bg-loop-50/70 dark:bg-slate-800 border border-loop-100 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-loop-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Quick Topic Tag</label>
+          <div id="story-tag-pills" class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectStoryTag('#Travel')" data-story-tag="#Travel" class="story-tag-pill px-3 py-1 rounded-full text-xs font-bold bg-loop-700 text-white transition">#Travel</button>
+            <button type="button" onclick="selectStoryTag('#Tirupati')" data-story-tag="#Tirupati" class="story-tag-pill px-3 py-1 rounded-full text-xs font-semibold bg-loop-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-loop-200 dark:border-slate-700 transition">#Tirupati</button>
+            <button type="button" onclick="selectStoryTag('#Tech')" data-story-tag="#Tech" class="story-tag-pill px-3 py-1 rounded-full text-xs font-semibold bg-loop-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-loop-200 dark:border-slate-700 transition">#Tech</button>
+            <button type="button" onclick="selectStoryTag('#Nature')" data-story-tag="#Nature" class="story-tag-pill px-3 py-1 rounded-full text-xs font-semibold bg-loop-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-loop-200 dark:border-slate-700 transition">#Nature</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 6: WELCOME / SIGN IN SPLASH SCREEN
+  ======================================================================== -->
+  <div id="splash-modal" class="hidden fixed inset-0 bg-black/55 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in">
+    <div class="bg-gradient-to-b from-[#F5F3FF] via-white to-[#EDE9FE] dark:from-[#161229] dark:via-[#0F0D1A] dark:to-[#1E1633] w-full max-w-md rounded-3xl p-6 sm:p-8 text-center shadow-2xl border border-loop-200/70 dark:border-slate-700 space-y-6">
+      <div class="flex justify-between items-center">
+        <button onclick="toggleDarkMode()" class="px-3 py-1 rounded-full bg-loop-100 dark:bg-slate-800 text-loop-800 dark:text-loop-200 text-xs font-semibold">
+          Toggle Theme
+        </button>
+        <button onclick="closeSplashModal()" class="px-3 py-1 rounded-full bg-loop-700 text-white text-xs font-semibold">
+          Continue to App →
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center pt-2">
+        <div class="w-24 h-14 flex items-center justify-center mb-2">
+          <svg class="w-24 h-14" viewBox="0 0 64 32" fill="none">
+            <defs>
+              <linearGradient id="splashGrad" x1="0" y1="0" x2="64" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4C1D95"/>
+                <stop offset="45%" stop-color="#7C3AED"/>
+                <stop offset="78%" stop-color="#EC4899"/>
+                <stop offset="100%" stop-color="#F97316"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 6C11.3726 6 6 11.3726 6 18C6 24.6274 11.3726 30 18 30C26 30 38 6 46 6C52.6274 6 58 11.3726 58 18C58 24.6274 52.6274 30 46 30C38 30 26 6 18 6Z" transform="translate(0 -2)" stroke="url(#splashGrad)" stroke-width="6.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h1 class="font-display font-extrabold text-4xl tracking-tight text-loop-900 dark:text-white">LOOP</h1>
+        <div class="text-xl font-display font-bold text-loop-700 dark:text-loop-300 -mt-1">social</div>
+        <p class="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-200">Connect • Plan • Do Together</p>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-xs">More than a Social Network... A Platform for Real Life!</p>
+
+        <div class="w-full space-y-3 mt-7">
+          <button onclick="closeSplashModal(); showToast('Signed in as ' + appState.currentUser.name);" class="w-full py-3.5 px-4 rounded-2xl loop-purple-btn text-white font-semibold text-sm shadow-float flex items-center justify-center gap-2.5 transition">
+            <span class="w-5 h-5 rounded-full bg-white text-loop-800 font-extrabold text-xs flex items-center justify-center">G</span>
+            <span>Continue with Google</span>
+          </button>
+
+          <button onclick="closeSplashModal(); openRegisterAccountModal();" class="w-full py-3.5 px-4 rounded-2xl bg-loop-50 dark:bg-loop-950/60 text-loop-800 dark:text-loop-200 border border-loop-200 dark:border-loop-800 font-semibold text-sm hover:bg-loop-100 transition">
+            Register a New Person Page
+          </button>
+
+          <button onclick="closeSplashModal(); openEditProfileModal();" class="w-full py-3.5 px-4 rounded-2xl bg-white dark:bg-slate-800/90 text-loop-800 dark:text-white border border-loop-200 dark:border-slate-700 font-semibold text-sm hover:bg-loop-50 transition">
+            Edit My Profile & Photo
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5 pt-2">
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+          By continuing, you agree to our <span class="font-semibold text-slate-700 dark:text-slate-200">Terms & Privacy Policy</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 8: SAFETY & CONTENT DIALOG
+  ======================================================================== -->
+  <div id="safety-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in">
+    <div class="bg-white dark:bg-[#181526] w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-loop-100 dark:border-slate-700 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="safety-modal-title" class="font-display font-bold text-base text-slate-900 dark:text-white">Content & Safety</h3>
+        <button onclick="closeSafetyModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p id="safety-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Manage your posts, Loop Plans, and safety preferences.</p>
+      <div id="safety-actions-list" class="space-y-2 pt-1">
+        <button onclick="submitSafetyReport('Content review note logged')" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-loop-50 text-left text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between">
+          <span>Log Content Note</span>
+          <i data-lucide="bookmark-check" class="w-4 h-4 text-loop-600"></i>
+        </button>
+        <button onclick="closeSafetyModal(); openEditProfileModal();" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-loop-50 text-left text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between">
+          <span>Privacy & Profile Settings</span>
+          <i data-lucide="shield" class="w-4 h-4 text-loop-600"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       TOAST NOTIFICATION BANNER
+  ======================================================================== -->
+  <div id="toast-banner" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 dark:bg-loop-700 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap animate-in">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-text">Action completed</span>
+  </div>
+
+  <!-- =======================================================================
+       APPLICATION STATE & INTERACTIVE LOGIC (2-USER COMPLETE WORKSPACE)
+  ======================================================================== -->
+  <script>
+    const STORAGE_KEY = 'loop_social_multi_user_v1';
+    const ACCOUNTS_STORAGE_KEY = 'loop_social_registered_accounts_v1';
+
+    const USER_A = {
+      name: 'Dhanush Kumar',
+      username: 'dhanush_tech',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=250&q=80',
+      bio: 'Dream • Code • Create 🚀 | Building LOOP Social in Tirupati',
+      interests: ['Angular', 'Photography', 'SunriseTreks'],
+      isPrivate: false,
+      followingHandles: ['sneha_loops']
+    };
+
+    const USER_B = {
+      name: 'Sneha Reddy',
+      username: 'sneha_loops',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80',
+      bio: 'Weekend Hiker & UI Designer ✨ | Exploring trails & coffee spots',
+      interests: ['Design', 'Trekking', 'Travel'],
+      isPrivate: false,
+      followingHandles: ['dhanush_tech']
+    };
+
+    function createInitialStateForUser(primaryUser) {
+      const isA = primaryUser.username === USER_A.username;
+      const otherUser = isA ? USER_B : USER_A;
+
+      return {
+        currentUser: {
+          name: primaryUser.name,
+          username: primaryUser.username,
+          avatar: primaryUser.avatar,
+          bio: primaryUser.bio,
+          interests: [...primaryUser.interests],
+          isPrivate: Boolean(primaryUser.isPrivate),
+          postsCount: 2,
+          followersDisplay: '1',
+          followersNum: 1,
+          followingNum: (primaryUser.followingHandles || []).length || 1,
+          followingHandles: [...(primaryUser.followingHandles || [otherUser.username])]
+        },
+        storiesData: [
+          {
+            id: `story-${primaryUser.username}`,
+            name: primaryUser.name,
+            ownerHandle: primaryUser.username,
+            circle: 'Your Story',
+            tag: isA ? '#Tirupati' : '#Trekking',
+            isOwn: true,
+            hasActiveStory: true,
+            avatar: primaryUser.avatar,
+            image: isA
+              ? 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80'
+              : 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
+            caption: isA
+              ? 'Planning this weekend’s Sunrise Photo Walk in Tirupati! 📸🌄'
+              : 'Morning ridge trail check before weekend trek! 🥾🌿'
+          },
+          {
+            id: `story-${otherUser.username}`,
+            name: otherUser.name,
+            ownerHandle: otherUser.username,
+            circle: 'LOOP Member',
+            tag: isA ? '#Trekking' : '#Tirupati',
+            isOwn: false,
+            hasActiveStory: true,
+            avatar: otherUser.avatar,
+            image: isA
+              ? 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80'
+              : 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+            caption: isA
+              ? 'Morning ridge trail check before weekend trek! 🥾🌿'
+              : 'Planning this weekend’s Sunrise Photo Walk in Tirupati! 📸🌄'
+          }
+        ],
+        loopPlans: [
+          {
+            id: 'loop-1',
+            title: 'Sunrise Photo Walk – Tirupati',
+            location: 'Tirupati, Andhra Pradesh',
+            dateTime: 'Sun • 6:00 AM',
+            description: "Let's capture golden hour landscapes together and store photos in Memory Merge.",
+            heroImage: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80',
+            creator: USER_A.name,
+            creatorHandle: USER_A.username,
+            capacity: 10,
+            isJoined: true,
+            status: 'OPEN',
+            avatars: [USER_A.avatar, USER_B.avatar],
+            checklist: [
+              { id: 'c1', text: 'Camera / Phone Gimbal', checked: true },
+              { id: 'c2', text: 'Water Bottle', checked: false },
+              { id: 'c3', text: 'Good Mood 😊', checked: false }
+            ],
+            memories: [
+              {
+                id: 'm1',
+                contributor: USER_A.name,
+                contributorHandle: USER_A.username,
+                url: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=600&q=80',
+                caption: 'First rays over the ridge!'
+              }
+            ]
+          },
+          {
+            id: 'loop-2',
+            title: 'Weekend Trek – Horsley Hills',
+            location: 'Tirupati / Madanapalle Route',
+            dateTime: 'Completed • Last Sunday',
+            description: 'Completed morning trail walk and shared memory album.',
+            heroImage: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+            creator: USER_B.name,
+            creatorHandle: USER_B.username,
+            capacity: 10,
+            isJoined: true,
+            status: 'COMPLETED',
+            avatars: [USER_B.avatar, USER_A.avatar],
+            checklist: [
+              { id: 'c21', text: 'Trekking Shoes', checked: true },
+              { id: 'c22', text: '2L Hydration & Snacks', checked: true }
+            ],
+            memories: [
+              {
+                id: 'm21',
+                contributor: USER_B.name,
+                contributorHandle: USER_B.username,
+                url: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80',
+                caption: 'Summit view!'
+              }
+            ]
+          }
+        ],
+        feedPosts: [
+          {
+            id: 'post-dhanush-1',
+            intent: 'PLAN',
+            loopId: 'loop-1',
+            authorName: USER_A.name,
+            authorHandle: `@${USER_A.username}`,
+            authorAvatar: USER_A.avatar,
+            timeAgo: '2h ago',
+            location: 'Tirupati, Andhra Pradesh',
+            text: 'Organizing our Sunrise Photo Walk in Tirupati this Sunday at 6:00 AM! Open the Loop Plan below to check items and memories.',
+            image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80',
+            tags: ['#LoopPlan', '#Tirupati', '#PhotoWalk'],
+            likes: 18,
+            liked: isA,
+            saved: isA,
+            shares: 3,
+            comments: [
+              { id: 'cm1', author: USER_A.name, authorHandle: USER_A.username, text: 'Meet near the main gate by 5:45 AM.', isHelpful: true }
+            ]
+          },
+          {
+            id: 'post-sneha-1',
+            intent: 'SHARE',
+            authorName: USER_B.name,
+            authorHandle: `@${USER_B.username}`,
+            authorAvatar: USER_B.avatar,
+            timeAgo: '1h ago',
+            location: 'Horsley Hills Trail',
+            text: 'Fresh mountain air and clean UI notes! Ready for the next weekend meetup.',
+            image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+            tags: ['#Share', '#Trekking', '#Design'],
+            likes: 21,
+            liked: !isA,
+            saved: !isA,
+            shares: 4,
+            comments: [
+              { id: 'cm2', author: USER_B.name, authorHandle: USER_B.username, text: 'Loved the trail views!', isHelpful: true }
+            ]
+          }
+        ],
+        communitiesData: [
+          { id: 'com1', name: 'Travel', members: '2 members', joined: true, image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=500&q=80' },
+          { id: 'com2', name: 'Tech', members: '2 members', joined: true, image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80' }
+        ],
+        chatThreads: [
+          {
+            id: `dm-${[USER_A.username, USER_B.username].sort().join('__')}`,
+            peerHandle: otherUser.username,
+            name: otherUser.name,
+            avatar: otherUser.avatar,
+            time: '5m',
+            unread: 1,
+            messages: [
+              { sender: 'them', senderHandle: otherUser.username, text: 'Hey! Are we still doing the 6:00 AM Sunrise Photo Walk?', time: '9:35 AM' },
+              { sender: 'me', senderHandle: primaryUser.username, text: 'Yes! Checklist and Memory Merge album are ready.', time: '9:38 AM' }
+            ]
+          }
+        ],
+        notificationsList: [
+          { id: 'n1', text: `${otherUser.name} sent a private message`, time: '5m ago', icon: 'message-circle', color: 'bg-loop-100 text-loop-700' },
+          { id: 'n2', text: 'Loop Plan "Sunrise Photo Walk – Tirupati" is active', time: '25m ago', icon: 'calendar-check', color: 'bg-blue-100 text-blue-600' }
+        ]
+      };
+    }
+
+    const DEFAULT_STATE = createInitialStateForUser(USER_A);
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(DEFAULT_STATE), ...parsed };
+      } catch (err) {
+        console.warn('Failed to parse saved state, using default:', err);
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let appState = loadAppState();
+    let activeFeedFilter = 'ALL';
+    let activeExploreCategory = 'All';
+    let activeExploreSearch = '';
+    let activeLoopsTab = 'ALL';
+    let activeProfileTab = 'posts';
+    let activeCommentsPostId = null;
+    let activeChatThreadId = null;
+    let activeLoopDetailId = null;
+    let activeViewingStoryId = null;
+    let selectedCreateIntent = 'PLAN';
+    let draftChecklistItems = ['Camera', 'Water Bottle', 'Good Mood 😊'];
+    let draftPostImageUrl = '';
+    let tempAvatarUrl = '';
+    let tempStoryImageUrl = '';
+    let selectedStoryTag = '#Travel';
+    let tempRegisterAvatarUrl = USER_B.avatar;
+
+    function normalizeHandle(h) {
+      return String(h || '').replace(/^@/, '').trim().toLowerCase();
+    }
+
+    function isOwnedByCurrentUser(ownerHandle) {
+      const currentHandle = normalizeHandle(appState.currentUser?.username);
+      if (!ownerHandle) return true;
+      return normalizeHandle(ownerHandle) === currentHandle;
+    }
+
+    function loadRegisteredAccounts() {
+      try {
+        const raw = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(list) && list.length > 0) {
+          return list;
+        }
+        const seeded = [
+          {
+            username: USER_A.username,
+            name: USER_A.name,
+            avatar: USER_A.avatar,
+            state: createInitialStateForUser(USER_A)
+          },
+          {
+            username: USER_B.username,
+            name: USER_B.name,
+            avatar: USER_B.avatar,
+            state: createInitialStateForUser(USER_B)
+          }
+        ];
+        saveRegisteredAccounts(seeded);
+        return seeded;
+      } catch (err) {
+        console.warn('Failed to load registered accounts:', err);
+        return [];
+      }
+    }
+
+    function saveRegisteredAccounts(list) {
+      try {
+        localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(list));
+      } catch (err) {
+        console.warn('Failed to save registered accounts:', err);
+      }
+    }
+
+    function syncSharedItemsAcrossAccounts(updatedUser, oldHandle) {
+      const accounts = loadRegisteredAccounts();
+      const newHandle = normalizeHandle(updatedUser.username);
+      const oldClean = normalizeHandle(oldHandle || newHandle);
+
+      accounts.forEach((acc) => {
+        if (!acc.state) return;
+        if (normalizeHandle(acc.username) === oldClean || normalizeHandle(acc.username) === newHandle) {
+          acc.username = newHandle;
+          acc.name = updatedUser.name;
+          acc.avatar = updatedUser.avatar;
+          acc.state.currentUser = {
+            ...acc.state.currentUser,
+            name: updatedUser.name,
+            username: newHandle,
+            avatar: updatedUser.avatar,
+            bio: updatedUser.bio,
+            interests: [...(updatedUser.interests || [])],
+            isPrivate: Boolean(updatedUser.isPrivate)
+          };
+        }
+
+        (acc.state.feedPosts || []).forEach((p) => {
+          if (normalizeHandle(p.authorHandle) === oldClean || normalizeHandle(p.authorHandle) === newHandle) {
+            p.authorName = updatedUser.name;
+            p.authorHandle = `@${newHandle}`;
+            p.authorAvatar = updatedUser.avatar;
+          }
+        });
+
+        (acc.state.loopPlans || []).forEach((lp) => {
+          if (normalizeHandle(lp.creatorHandle) === oldClean || normalizeHandle(lp.creatorHandle) === newHandle) {
+            lp.creator = updatedUser.name;
+            lp.creatorHandle = newHandle;
+          }
+          if (Array.isArray(lp.memories)) {
+            lp.memories.forEach((m) => {
+              if (normalizeHandle(m.contributorHandle) === oldClean || normalizeHandle(m.contributorHandle) === newHandle) {
+                m.contributor = updatedUser.name;
+                m.contributorHandle = newHandle;
+              }
+            });
+          }
+        });
+
+        (acc.state.chatThreads || []).forEach((th) => {
+          if (normalizeHandle(th.peerHandle) === oldClean || normalizeHandle(th.peerHandle) === newHandle) {
+            th.name = updatedUser.name;
+            th.avatar = updatedUser.avatar;
+          }
+        });
+      });
+
+      saveRegisteredAccounts(accounts);
+    }
+
+    function upsertCurrentAccountIntoRegistry() {
+      const accounts = loadRegisteredAccounts();
+      const handleKey = normalizeHandle(appState.currentUser.username);
+      const snapshot = structuredClone(appState);
+      const idx = accounts.findIndex((acc) => normalizeHandle(acc.username) === handleKey);
+      const entry = {
+        username: handleKey,
+        name: appState.currentUser.name,
+        avatar: appState.currentUser.avatar,
+        state: snapshot
+      };
+      if (idx >= 0) {
+        accounts[idx] = entry;
+      } else {
+        accounts.push(entry);
+      }
+      saveRegisteredAccounts(accounts);
+      renderAccountSwitcher();
+    }
+
+    function renderAccountSwitcher() {
+      const box = document.getElementById('registered-accounts-switcher');
+      if (!box) return;
+      const accounts = loadRegisteredAccounts();
+      const currentHandle = normalizeHandle(appState.currentUser.username);
+      if (accounts.length <= 2) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Active Users (${accounts.length}) • Switch Account</div>
+        <div class="flex flex-wrap gap-1.5">
+          ${accounts.map((acc) => {
+            const active = normalizeHandle(acc.username) === currentHandle;
+            return `
+              <button type="button" onclick="switchToRegisteredAccount('${acc.username}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1.5 border transition ${active ? 'bg-loop-700 text-white border-loop-700 shadow-xs' : 'bg-loop-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-loop-200 dark:border-slate-700 hover:border-loop-500'}">
+                <img src="${acc.avatar}" alt="${acc.name}" class="w-4 h-4 rounded-full object-cover" onerror="this.src='https://placehold.co/40x40/6D28D9/FFFFFF?text=U'">
+                <span>${acc.name}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function openRegisterAccountModal() {
+      tempRegisterAvatarUrl = USER_B.avatar;
+      document.getElementById('reg-avatar-preview').src = tempRegisterAvatarUrl;
+      document.getElementById('reg-name-input').value = '';
+      document.getElementById('reg-username-input').value = '';
+      document.getElementById('reg-bio-input').value = '';
+      document.getElementById('reg-interests-input').value = 'Travel, Coding, Plans';
+      document.getElementById('register-account-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeRegisterAccountModal() {
+      document.getElementById('register-account-modal').classList.add('hidden');
+    }
+
+    async function handleRegisterAvatarFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        tempRegisterAvatarUrl = await compressImageFileToDataURL(file, 400, 0.85);
+        document.getElementById('reg-avatar-preview').src = tempRegisterAvatarUrl;
+      } catch (err) {
+        showToast(err.message || 'Could not load photo');
+      }
+    }
+
+    function createNewPersonAccount() {
+      const name = document.getElementById('reg-name-input')?.value.trim();
+      const rawUsername = normalizeHandle(document.getElementById('reg-username-input')?.value.trim().replace(/\s+/g, '_'));
+      const bio = document.getElementById('reg-bio-input')?.value.trim();
+      const interests = (document.getElementById('reg-interests-input')?.value || '')
+        .split(',')
+        .map((s) => s.trim().replace(/^#/, ''))
+        .filter(Boolean);
+
+      if (!name || !rawUsername) {
+        showToast('Please enter both name and username');
+        return;
+      }
+
+      upsertCurrentAccountIntoRegistry();
+
+      const newUserState = createInitialStateForUser({
+        name,
+        username: rawUsername,
+        avatar: tempRegisterAvatarUrl,
+        bio: bio || `Welcome to ${name}'s LOOP page • Connect. Plan. Do Together.`,
+        interests: interests.length ? interests : ['LOOP', 'Plans'],
+        isPrivate: false,
+        followingHandles: [normalizeHandle(appState.currentUser.username)]
+      });
+      newUserState.feedPosts = [];
+      newUserState.loopPlans = [];
+      newUserState.currentUser.postsCount = 0;
+
+      appState = newUserState;
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      closeRegisterAccountModal();
+      syncCurrentUserUI();
+      renderStories();
+      renderFeed();
+      renderExplore();
+      renderLoopsScreen();
+      renderProfileTab();
+      updateUnreadBadge();
+      navigateTo('profile');
+      showToast(`Created personal page for ${name}!`);
+    }
+
+    function switchToRegisteredAccount(usernameKey) {
+      upsertCurrentAccountIntoRegistry();
+      const accounts = loadRegisteredAccounts();
+      const match = accounts.find((acc) => normalizeHandle(acc.username) === normalizeHandle(usernameKey));
+      if (!match || !match.state) return;
+      appState = structuredClone(match.state);
+      propagateCurrentUserToPastData('');
+      persistState();
+      syncCurrentUserUI();
+      renderStories();
+      renderFeed();
+      renderExplore();
+      renderLoopsScreen();
+      renderProfileTab();
+      updateUnreadBadge();
+      showToast(`Switched to ${appState.currentUser.name}'s account`);
+    }
+
+    function propagateCurrentUserToPastData(oldAvatarUrl) {
+      const u = appState.currentUser;
+      const newAvatar = u.avatar;
+      const newName = u.name;
+      const newHandle = `@${normalizeHandle(u.username)}`;
+      const myHandle = normalizeHandle(u.username);
+
+      (appState.feedPosts || []).forEach((post) => {
+        if (normalizeHandle(post.authorHandle) === myHandle || !post.authorHandle) {
+          post.authorAvatar = newAvatar;
+          post.authorName = newName;
+          post.authorHandle = newHandle;
+        }
+        if (Array.isArray(post.comments)) {
+          post.comments.forEach((cm) => {
+            if (normalizeHandle(cm.authorHandle) === myHandle) {
+              cm.author = newName;
+            }
+          });
+        }
+      });
+
+      (appState.storiesData || []).forEach((st) => {
+        if (st.isOwn || normalizeHandle(st.ownerHandle) === myHandle) {
+          st.avatar = newAvatar;
+          st.name = newName;
+        }
+      });
+
+      (appState.loopPlans || []).forEach((loop) => {
+        if (normalizeHandle(loop.creatorHandle) === myHandle || loop.creator === newName) {
+          loop.creator = newName;
+        }
+        if (Array.isArray(loop.avatars) && oldAvatarUrl) {
+          loop.avatars = loop.avatars.map((av) => (av === oldAvatarUrl ? newAvatar : av));
+        }
+        if (Array.isArray(loop.memories)) {
+          loop.memories.forEach((m) => {
+            if (normalizeHandle(m.contributorHandle) === myHandle) {
+              m.contributor = newName;
+            }
+          });
+        }
+      });
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('localStorage quota exceeded or unavailable:', err);
+        showToast('Note: Large local photo kept in current session');
+      }
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(ACCOUNTS_STORAGE_KEY);
+      appState = createInitialStateForUser(USER_A);
+      loadRegisteredAccounts();
+      persistState();
+      syncCurrentUserUI();
+      renderStories();
+      renderFeed();
+      renderExplore();
+      renderLoopsScreen();
+      renderProfileTab();
+      updateUnreadBadge();
+      showToast('Reset to 2 starting users: Dhanush Kumar & Sneha Reddy');
+    }
+
+    // -----------------------------------------------------------------------
+    // EDIT PROFILE MODAL & LOCAL PHOTO UPLOAD
+    // -----------------------------------------------------------------------
+    function openEditProfileModal() {
+      const u = appState.currentUser;
+      tempAvatarUrl = u.avatar;
+      document.getElementById('edit-avatar-preview').src = u.avatar;
+      document.getElementById('edit-name-input').value = u.name;
+      document.getElementById('edit-username-input').value = u.username;
+      document.getElementById('edit-bio-input').value = u.bio;
+      document.getElementById('edit-interests-input').value = (u.interests || []).join(', ');
+      document.getElementById('edit-private-checkbox').checked = Boolean(u.isPrivate);
+      document.getElementById('avatar-upload-status').textContent = 'Automatically updates your profile & all past posts';
+      document.getElementById('edit-profile-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeEditProfileModal() {
+      document.getElementById('edit-profile-modal').classList.add('hidden');
+    }
+
+    function setPreviewAvatar(url) {
+      tempAvatarUrl = url;
+      document.getElementById('edit-avatar-preview').src = url;
+      document.getElementById('avatar-upload-status').textContent = 'Preset selected — click Save to apply everywhere';
+    }
+
+    async function handleLocalAvatarFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        document.getElementById('avatar-upload-status').textContent = 'Compressing image from device...';
+        const dataUrl = await compressImageFileToDataURL(file, 450, 0.85);
+        tempAvatarUrl = dataUrl;
+        document.getElementById('edit-avatar-preview').src = dataUrl;
+        document.getElementById('avatar-upload-status').textContent = `Loaded "${file.name}" — click Save to apply`;
+        showToast('Profile photo ready — click Save!');
+      } catch (err) {
+        document.getElementById('avatar-upload-status').textContent = err.message || 'Could not load image';
+        showToast(err.message || 'Could not load image');
+      }
+    }
+
+    function saveProfileEdits() {
+      const name = document.getElementById('edit-name-input').value.trim();
+      const username = normalizeHandle(document.getElementById('edit-username-input').value.trim().replace(/\s+/g, '_'));
+      const bio = document.getElementById('edit-bio-input').value.trim();
+      const interests = document.getElementById('edit-interests-input').value
+        .split(',')
+        .map((s) => s.trim().replace(/^#/, ''))
+        .filter(Boolean);
+      const isPrivate = document.getElementById('edit-private-checkbox').checked;
+
+      if (!name) {
+        showToast('Display name cannot be empty');
+        return;
+      }
+
+      const oldAvatarUrl = appState.currentUser.avatar;
+      const oldHandle = appState.currentUser.username;
+      const nextAvatar = tempAvatarUrl || oldAvatarUrl;
+
+      appState.currentUser = {
+        ...appState.currentUser,
+        name,
+        username: username || oldHandle,
+        avatar: nextAvatar,
+        bio,
+        interests: interests.length ? interests : ['LOOP'],
+        isPrivate
+      };
+
+      propagateCurrentUserToPastData(oldAvatarUrl);
+      syncSharedItemsAcrossAccounts(appState.currentUser, oldHandle);
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      syncCurrentUserUI();
+      renderStories();
+      renderFeed();
+      renderExplore();
+      renderLoopsScreen();
+      renderProfileTab();
+      closeEditProfileModal();
+      showToast('Profile updated across your posts & stories!');
+    }
+
+    // -----------------------------------------------------------------------
+    // STORIES (ADD FROM DEVICE, VIEW, DELETE)
+    // -----------------------------------------------------------------------
+    function renderStories() {
+      const container = document.getElementById('stories-container');
+      if (!container) return;
+
+      const stories = appState.storiesData || [];
+      const u = appState.currentUser;
+      const accounts = loadRegisteredAccounts();
+      const currentHandle = normalizeHandle(u.username);
+      const ownStory = stories.find((s) => s.isOwn);
+
+      const ownCardHtml = `
+        <div class="flex flex-col items-center gap-1.5 shrink-0 w-16">
+          <div class="relative w-16 h-16">
+            <button type="button" onclick="${ownStory ? `openStoryModal('${ownStory.id}')` : 'triggerStoryDeviceUpload()'}" class="w-16 h-16 rounded-full p-0.5 ${ownStory ? 'loop-gradient-bg' : 'border-2 border-dashed border-loop-400'} block focus:outline-none">
+              <img src="${u.avatar}" alt="Your Story" class="w-full h-full rounded-full object-cover border-2 border-white dark:border-[#181526]" onerror="this.src='https://placehold.co/100x100/6D28D9/FFFFFF?text=U'">
+            </button>
+            <button type="button" onclick="event.stopPropagation(); triggerStoryDeviceUpload();" title="Add Story from Device" class="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full loop-purple-btn text-white flex items-center justify-center ring-2 ring-white dark:ring-[#181526] shadow-xs">
+              <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+            </button>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-200 truncate w-full text-center">Your Story</span>
+        </div>
+      `;
+
+      const otherStoriesList = stories.filter((s) => !s.isOwn);
+      const peerAccounts = accounts.filter((acc) => normalizeHandle(acc.username) !== currentHandle);
+
+      const peerCardsSource = otherStoriesList.length
+        ? otherStoriesList
+        : peerAccounts.map((acc) => {
+            const pu = acc.state?.currentUser || acc;
+            const pStory = (acc.state?.storiesData || []).find((st) => st.isOwn) || {};
+            return {
+              id: pStory.id || `story-${normalizeHandle(pu.username)}`,
+              name: pu.name,
+              ownerHandle: normalizeHandle(pu.username),
+              circle: 'LOOP Member',
+              tag: pStory.tag || '#LOOP',
+              isOwn: false,
+              avatar: pu.avatar,
+              image: pStory.image || 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
+              caption: pStory.caption || `${pu.name} is active on LOOP!`
+            };
+          });
+
+      const otherStoriesHtml = peerCardsSource.map((s) => {
+        const matchedPeer = peerAccounts.find((acc) => normalizeHandle(acc.username) === normalizeHandle(s.ownerHandle));
+        const liveAvatar = matchedPeer?.state?.currentUser?.avatar || matchedPeer?.avatar || s.avatar;
+        const liveName = matchedPeer?.state?.currentUser?.name || matchedPeer?.name || s.name;
+        return `
+          <button type="button" onclick="openStoryModal('${s.id}')" class="flex flex-col items-center gap-1.5 shrink-0 w-16 group">
+            <div class="w-16 h-16 rounded-full p-0.5 loop-gradient-bg group-hover:scale-105 transition">
+              <img src="${liveAvatar}" alt="${liveName}" class="w-full h-full rounded-full object-cover border-2 border-white dark:border-[#181526]" onerror="this.src='https://placehold.co/100x100/6D28D9/FFFFFF?text=U'">
+            </div>
+            <span class="text-[11px] font-medium text-slate-600 dark:text-slate-300 truncate w-full text-center">${liveName.split(' ')[0]}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = ownCardHtml + otherStoriesHtml;
+      lucide.createIcons();
+    }
+
+    function triggerStoryDeviceUpload() {
+      triggerStoryFilePicker();
+    }
+
+    function triggerStoryFilePicker() {
+      const inp = document.getElementById('story-device-file-input');
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    async function handleStoryDeviceFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFileToDataURL(file, 900, 0.85);
+        openStoryComposerModal(dataUrl, file.name.replace(/\.[^/.]+$/, ''));
+      } catch (err) {
+        showToast(err.message || 'Could not load story image');
+      }
+    }
+
+    function selectStoryTag(tag) {
+      selectedStoryTag = tag;
+      document.querySelectorAll('.story-tag-pill').forEach((btn) => {
+        const active = btn.dataset.storyTag === tag;
+        btn.classList.toggle('bg-loop-700', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('bg-loop-50', !active);
+        btn.classList.toggle('dark:bg-slate-800', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+      });
+    }
+
+    function openStoryComposerModal(imageUrl, suggestedCaption = '') {
+      tempStoryImageUrl = imageUrl;
+      selectedStoryTag = '#Travel';
+      document.getElementById('story-composer-preview').src = imageUrl;
+      document.getElementById('story-caption-input').value = suggestedCaption || '';
+      selectStoryTag('#Travel');
+      document.getElementById('story-composer-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeStoryComposerModal() {
+      document.getElementById('story-composer-modal').classList.add('hidden');
+    }
+
+    function publishStoryFromComposer() {
+      if (!tempStoryImageUrl) return;
+      const captionText = document.getElementById('story-caption-input')?.value.trim() || 'Shared a new moment on LOOP!';
+      const u = appState.currentUser;
+      const ownStory = {
+        id: `story-${normalizeHandle(u.username)}-${Date.now()}`,
+        name: u.name,
+        ownerHandle: normalizeHandle(u.username),
+        circle: 'Your Story',
+        tag: selectedStoryTag,
+        isOwn: true,
+        hasActiveStory: true,
+        avatar: u.avatar,
+        image: tempStoryImageUrl,
+        caption: captionText
+      };
+      appState.storiesData = [ownStory, ...(appState.storiesData || []).filter((s) => !s.isOwn)];
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      closeStoryComposerModal();
+      renderStories();
+      showToast('Story published!');
+    }
+
+    function openStoryModal(storyId) {
+      const accounts = loadRegisteredAccounts();
+      const currentHandle = normalizeHandle(appState.currentUser.username);
+      let story = (appState.storiesData || []).find((s) => s.id === storyId);
+
+      if (!story) {
+        for (const acc of accounts) {
+          const pu = acc.state?.currentUser || acc;
+          const pStory = (acc.state?.storiesData || []).find((st) => st.id === storyId || normalizeHandle(pu.username) === normalizeHandle(storyId.replace(/^story-/, '')));
+          if (pStory || normalizeHandle(pu.username) === normalizeHandle(storyId.replace(/^story-/, ''))) {
+            story = {
+              id: pStory?.id || `story-${normalizeHandle(pu.username)}`,
+              name: pu.name,
+              ownerHandle: normalizeHandle(pu.username),
+              circle: 'LOOP Member',
+              tag: pStory?.tag || '#LOOP',
+              isOwn: normalizeHandle(pu.username) === currentHandle,
+              avatar: pu.avatar,
+              image: pStory?.image || 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
+              caption: pStory?.caption || `${pu.name} is active on LOOP!`
+            };
+            break;
+          }
+        }
+      }
+
+      if (!story) return;
+      activeViewingStoryId = story.id;
+      const matchedPeer = accounts.find((acc) => normalizeHandle(acc.username) === normalizeHandle(story.ownerHandle));
+      const displayAvatar = story.isOwn
+        ? appState.currentUser.avatar
+        : (matchedPeer?.state?.currentUser?.avatar || matchedPeer?.avatar || story.avatar);
+      const displayName = story.isOwn
+        ? appState.currentUser.name
+        : (matchedPeer?.state?.currentUser?.name || matchedPeer?.name || story.name);
+
+      document.getElementById('story-avatar').src = displayAvatar;
+      document.getElementById('story-author').textContent = displayName;
+      document.getElementById('story-circle').textContent = story.circle || 'Story';
+      document.getElementById('story-image').src = story.image;
+      document.getElementById('story-caption').textContent = story.caption || '';
+
+      const tagBadge = document.getElementById('story-tag-badge');
+      if (story.tag) {
+        tagBadge.textContent = story.tag;
+        tagBadge.classList.remove('hidden');
+      } else {
+        tagBadge.classList.add('hidden');
+      }
+
+      const delBtn = document.getElementById('story-delete-own-btn');
+      if (delBtn) {
+        delBtn.classList.toggle('hidden', !story.isOwn && !isOwnedByCurrentUser(story.ownerHandle));
+      }
+
+      document.getElementById('story-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeStoryModal() {
+      document.getElementById('story-modal').classList.add('hidden');
+      activeViewingStoryId = null;
+    }
+
+    function deleteOwnStory() {
+      if (!activeViewingStoryId) return;
+      const target = (appState.storiesData || []).find((s) => s.id === activeViewingStoryId);
+      if (target && !target.isOwn && !isOwnedByCurrentUser(target.ownerHandle)) {
+        showToast('You can only delete your own story');
+        return;
+      }
+      appState.storiesData = (appState.storiesData || []).filter((s) => s.id !== activeViewingStoryId);
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      closeStoryModal();
+      renderStories();
+      showToast('Story deleted');
+    }
+
+    // -----------------------------------------------------------------------
+    // EXPLORE DIRECTORY, SEARCH, FOLLOW & PRIVATE CHAT
+    // -----------------------------------------------------------------------
+    function setExploreCategory(cat) {
+      activeExploreCategory = cat;
+      document.querySelectorAll('.exp-cat-pill').forEach((btn) => {
+        const active = btn.dataset.expCat === cat;
+        btn.classList.toggle('bg-loop-700', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-loop-50', !active);
+        btn.classList.toggle('dark:bg-slate-800', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+      });
+      renderExplore();
+    }
+
+    function handleExploreSearch(val) {
+      activeExploreSearch = (val || '').trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !activeExploreSearch);
+      renderExplore();
+    }
+
+    function clearExploreSearch() {
+      const inp = document.getElementById('explore-search-input');
+      if (inp) inp.value = '';
+      handleExploreSearch('');
+    }
+
+    function renderExplore() {
+      const q = activeExploreSearch;
+      const accounts = loadRegisteredAccounts();
+      const currentHandle = normalizeHandle(appState.currentUser.username);
+      const followingSet = new Set((appState.currentUser.followingHandles || []).map(normalizeHandle));
+
+      const filteredPeople = accounts.filter((acc) => {
+        if (!q) return true;
+        const u = acc.state?.currentUser || acc;
+        const hay = `${u.name || ''} ${u.username || ''} ${u.bio || ''} ${(u.interests || []).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const countEl = document.getElementById('registered-people-count');
+      if (countEl) countEl.textContent = `${filteredPeople.length} registered`;
+
+      const peopleStrip = document.getElementById('explore-people-strip');
+      if (peopleStrip) {
+        peopleStrip.innerHTML = filteredPeople.length ? filteredPeople.map((acc) => {
+          const u = acc.state?.currentUser || acc;
+          const handleClean = normalizeHandle(u.username);
+          const isSelf = handleClean === currentHandle;
+          const isFollowing = isSelf || followingSet.has(handleClean);
+          const displayAvatar = isSelf ? appState.currentUser.avatar : (u.avatar || 'https://placehold.co/100x100/6D28D9/FFFFFF?text=U');
+          const displayName = isSelf ? appState.currentUser.name : u.name;
+          const displayBio = isSelf ? appState.currentUser.bio : (u.bio || '');
+
+          return `
+            <div class="min-w-[235px] max-w-[250px] bg-white dark:bg-[#181526] rounded-2xl p-3.5 shadow-card border border-loop-100/80 dark:border-slate-800 flex flex-col justify-between gap-2.5 shrink-0">
+              <div class="flex items-center gap-2.5">
+                <img src="${displayAvatar}" alt="${displayName}" class="w-11 h-11 rounded-full object-cover ring-2 ring-loop-200 dark:ring-loop-800 shrink-0" onerror="this.src='https://placehold.co/100x100/6D28D9/FFFFFF?text=U'">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-900 dark:text-white truncate">${displayName}</div>
+                  <div class="text-[11px] text-slate-500 truncate">@${handleClean}</div>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2">${displayBio}</p>
+              <div class="flex items-center gap-1.5 pt-1">
+                ${isSelf ? `
+                  <button type="button" onclick="navigateTo('profile')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-loop-50 dark:bg-slate-800 text-loop-700 dark:text-loop-300 text-[11px] font-bold">My Page</button>
+                ` : `
+                  <button type="button" onclick="toggleFollowPerson('${handleClean}')" class="flex-1 py-1.5 px-2.5 rounded-xl text-[11px] font-bold transition ${isFollowing ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'loop-purple-btn text-white'}">
+                    ${isFollowing ? 'Following ✓' : 'Follow'}
+                  </button>
+                  <button type="button" onclick="openPrivateChatWith('${handleClean}')" ${!isFollowing ? 'disabled' : ''} title="${isFollowing ? 'Send Private Message' : 'Follow first to chat privately'}" class="py-1.5 px-2.5 rounded-xl text-[11px] font-bold flex items-center gap-1 transition ${isFollowing ? 'bg-loop-100 hover:bg-loop-200 text-loop-800 dark:bg-loop-900/60 dark:text-loop-200' : 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed'}">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    <span>Chat</span>
+                  </button>
+                `}
+              </div>
+            </div>
+          `;
+        }).join('') : '<p class="text-xs text-slate-400 py-3">No registered people match your search.</p>';
+      }
+
+      const coms = (appState.communitiesData || []).filter((c) => {
+        if (activeExploreCategory === 'Near Me') return c.name.toLowerCase().includes('travel');
+        if (!q) return true;
+        return c.name.toLowerCase().includes(q);
+      });
+
+      const comGrid = document.getElementById('communities-grid');
+      if (comGrid) {
+        comGrid.innerHTML = coms.map((c) => `
+          <div class="bg-white dark:bg-[#181526] rounded-2xl overflow-hidden shadow-card border border-loop-100/80 dark:border-slate-800">
+            <img src="${c.image}" alt="${c.name}" class="w-full h-24 object-cover">
+            <div class="p-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-slate-900 dark:text-white">${c.name}</div>
+                <div class="text-[10px] text-slate-500">${c.members}</div>
+              </div>
+              <button type="button" onclick="toggleCommunityJoin('${c.id}')" class="px-2.5 py-1 rounded-xl text-[11px] font-bold ${c.joined ? 'bg-loop-100 text-loop-800 dark:bg-loop-900/60 dark:text-loop-200' : 'loop-purple-btn text-white'}">
+                ${c.joined ? 'Joined' : 'Join'}
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const loops = (appState.loopPlans || []).filter((l) => {
+        if (!q) return true;
+        return `${l.title} ${l.location} ${l.description}`.toLowerCase().includes(q);
+      });
+
+      const popLoops = document.getElementById('popular-loops-list');
+      if (popLoops) {
+        popLoops.innerHTML = loops.map((l) => `
+          <div onclick="openLoopDetail('${l.id}')" class="cursor-pointer bg-white dark:bg-[#181526] rounded-2xl p-3.5 shadow-card border border-loop-100/80 dark:border-slate-800 hover:border-loop-400 flex items-center gap-3 transition">
+            <img src="${l.heroImage}" alt="${l.title}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-slate-900 dark:text-white truncate">${l.title}</div>
+              <div class="text-[11px] text-slate-500 truncate">${l.dateTime} • ${l.location}</div>
+              <span class="inline-block mt-1 text-[10px] font-bold text-loop-700 dark:text-loop-300">Open Plan →</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const intentsBox = document.getElementById('explore-intents-list');
+      if (intentsBox) {
+        const spotlightPosts = (appState.feedPosts || []).filter((p) => {
+          if (q) {
+            return `${p.text} ${p.authorName} ${(p.tags || []).join(' ')}`.toLowerCase().includes(q);
+          }
+          return true;
+        });
+
+        intentsBox.innerHTML = spotlightPosts.length ? spotlightPosts.map((p) => `
+          <div class="bg-white dark:bg-[#181526] rounded-2xl p-3.5 shadow-card border border-loop-100/80 dark:border-slate-800 flex items-start justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${getIntentMeta(p.intent).badgeClass}">${p.intent}</span>
+              <p class="text-xs text-slate-700 dark:text-slate-200 line-clamp-2">${p.text}</p>
+              <div class="text-[11px] text-slate-400">${p.authorName} • ${p.location || 'Tirupati'}</div>
+            </div>
+            <button type="button" onclick="openCommentsModal('${p.id}')" class="px-3 py-1.5 rounded-xl bg-loop-50 dark:bg-slate-800 text-loop-700 dark:text-loop-300 text-[11px] font-bold shrink-0">Notes</button>
+          </div>
+        `).join('') : '<p class="text-xs text-slate-400 py-2">No matching posts.</p>';
+      }
+
+      lucide.createIcons();
+    }
+
+    // -----------------------------------------------------------------------
+    // FOLLOW & PRIVATE DIRECT MESSAGES (BETWEEN REGISTERED USERS)
+    // -----------------------------------------------------------------------
+    function toggleFollowPerson(targetUsername) {
+      const target = normalizeHandle(targetUsername);
+      const current = normalizeHandle(appState.currentUser.username);
+      if (!target || target === current) return;
+
+      const list = new Set((appState.currentUser.followingHandles || []).map(normalizeHandle));
+      const nowFollowing = !list.has(target);
+      if (nowFollowing) {
+        list.add(target);
+      } else {
+        list.delete(target);
+      }
+      appState.currentUser.followingHandles = Array.from(list);
+      appState.currentUser.followingNum = appState.currentUser.followingHandles.length;
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      syncCurrentUserUI();
+      renderExplore();
+      showToast(nowFollowing ? `Following @${target} — Private Chat unlocked!` : `Unfollowed @${target}`);
+    }
+
+    function openPrivateChatWith(targetUsername) {
+      const target = normalizeHandle(targetUsername);
+      const following = new Set((appState.currentUser.followingHandles || []).map(normalizeHandle));
+      if (!following.has(target)) {
+        showToast(`Follow @${target} first to start a private chat`);
+        return;
+      }
+
+      const accounts = loadRegisteredAccounts();
+      const peerAcc = accounts.find((a) => normalizeHandle(a.username) === target);
+      const peerName = peerAcc?.state?.currentUser?.name || peerAcc?.name || target;
+      const peerAvatar = peerAcc?.state?.currentUser?.avatar || peerAcc?.avatar || 'https://placehold.co/100x100/6D28D9/FFFFFF?text=U';
+
+      const pairId = `dm-${[normalizeHandle(appState.currentUser.username), target].sort().join('__')}`;
+      appState.chatThreads = appState.chatThreads || [];
+      let thread = appState.chatThreads.find((t) => t.id === pairId || normalizeHandle(t.peerHandle) === target);
+      if (!thread) {
+        thread = {
+          id: pairId,
+          peerHandle: target,
+          name: peerName,
+          avatar: peerAvatar,
+          time: 'Now',
+          unread: 0,
+          messages: []
+        };
+        appState.chatThreads.unshift(thread);
+        persistState();
+      }
+
+      openInboxDrawer('messages');
+      openChatThread(thread.id);
+    }
+
+    function openInboxDrawer(initialTab = 'messages') {
+      document.getElementById('inbox-modal').classList.remove('hidden');
+      switchInboxTab(initialTab);
+      lucide.createIcons();
+    }
+
+    function closeInboxDrawer() {
+      document.getElementById('inbox-modal').classList.add('hidden');
+      activeChatThreadId = null;
+    }
+
+    function switchInboxTab(tab) {
+      const isMsg = tab === 'messages';
+      document.getElementById('inbox-title').textContent = isMsg ? 'Private Messages' : 'Notifications';
+      document.getElementById('tab-inbox-messages').className = `px-3 py-1 rounded-lg text-xs font-semibold transition ${isMsg ? 'bg-loop-700 text-white' : 'text-slate-600 dark:text-slate-300'}`;
+      document.getElementById('tab-inbox-notifications').className = `px-3 py-1 rounded-lg text-xs font-semibold transition ${!isMsg ? 'bg-loop-700 text-white' : 'text-slate-600 dark:text-slate-300'}`;
+
+      document.getElementById('inbox-notifications-view').classList.toggle('hidden', isMsg);
+      if (isMsg) {
+        if (activeChatThreadId) {
+          document.getElementById('inbox-messages-view').classList.add('hidden');
+          document.getElementById('inbox-chat-thread').classList.remove('hidden');
+        } else {
+          document.getElementById('inbox-messages-view').classList.remove('hidden');
+          document.getElementById('inbox-chat-thread').classList.add('hidden');
+          renderChatThreadList();
+        }
+      } else {
+        document.getElementById('inbox-messages-view').classList.add('hidden');
+        document.getElementById('inbox-chat-thread').classList.add('hidden');
+        renderNotificationsList();
+      }
+      lucide.createIcons();
+    }
+
+    function renderChatThreadList() {
+      const wrap = document.getElementById('inbox-messages-view');
+      const following = new Set((appState.currentUser.followingHandles || []).map(normalizeHandle));
+      const threads = (appState.chatThreads || []).filter((t) => !t.peerHandle || following.has(normalizeHandle(t.peerHandle)));
+
+      if (!threads.length) {
+        wrap.innerHTML = `
+          <div class="p-6 text-center space-y-2">
+            <p class="text-xs font-bold text-slate-800 dark:text-white">No active private chats yet</p>
+            <p class="text-[11px] text-slate-500">Follow a person in Explore first, then tap Private Chat.</p>
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = threads.map((t) => {
+        const lastMsg = (t.messages && t.messages[t.messages.length - 1]?.text) || 'Tap to start private chat';
+        return `
+          <button type="button" onclick="openChatThread('${t.id}')" class="w-full p-3 rounded-2xl hover:bg-loop-50 dark:hover:bg-slate-800/80 flex items-center justify-between gap-3 text-left transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${t.avatar}" alt="${t.name}" class="w-11 h-11 rounded-full object-cover shrink-0" onerror="this.src='https://placehold.co/100x100/6D28D9/FFFFFF?text=U'">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-900 dark:text-white truncate">${t.name}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${lastMsg}</div>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              <span class="text-[10px] text-slate-400">${t.time || 'Now'}</span>
+              ${t.unread ? `<span class="px-1.5 py-0.5 rounded-full bg-loop-600 text-white text-[10px] font-bold">${t.unread}</span>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openChatThread(threadId) {
+      const thread = (appState.chatThreads || []).find((t) => t.id === threadId);
+      if (!thread) return;
+      activeChatThreadId = threadId;
+      thread.unread = 0;
+      persistState();
+      updateUnreadBadge();
+
+      document.getElementById('inbox-messages-view').classList.add('hidden');
+      document.getElementById('inbox-chat-thread').classList.remove('hidden');
+      document.getElementById('chat-thread-avatar').src = thread.avatar;
+      document.getElementById('chat-thread-name').textContent = thread.name;
+
+      const scrollBox = document.getElementById('chat-messages-scroll');
+      scrollBox.innerHTML = (thread.messages || []).length ? (thread.messages || []).map((m) => {
+        const isMe = m.sender === 'me';
+        return `
+          <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[78%] px-3.5 py-2 rounded-2xl text-xs ${isMe ? 'loop-purple-btn text-white rounded-br-sm' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-loop-100 dark:border-slate-700 rounded-bl-sm'}">
+              <div>${m.text}</div>
+              <div class="text-[9px] opacity-75 mt-1 text-right">${m.time || 'Now'}</div>
+            </div>
+          </div>
+        `;
+      }).join('') : '<p class="text-xs text-slate-400 text-center py-6">Send a private message to begin chatting.</p>';
+      scrollBox.scrollTop = scrollBox.scrollHeight;
+      lucide.createIcons();
+    }
+
+    function backToChatList() {
+      activeChatThreadId = null;
+      document.getElementById('inbox-chat-thread').classList.add('hidden');
+      document.getElementById('inbox-messages-view').classList.remove('hidden');
+      renderChatThreadList();
+    }
+
+    function sendChatMessage(event) {
+      event.preventDefault();
+      const inp = document.getElementById('chat-reply-input');
+      const text = inp?.value.trim();
+      if (!text || !activeChatThreadId) return;
+
+      const thread = (appState.chatThreads || []).find((t) => t.id === activeChatThreadId);
+      if (!thread) return;
+
+      const nowLabel = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const msgObj = { sender: 'me', senderHandle: normalizeHandle(appState.currentUser.username), text, time: nowLabel };
+      thread.messages = thread.messages || [];
+      thread.messages.push(msgObj);
+      thread.time = nowLabel;
+      inp.value = '';
+
+      if (thread.peerHandle) {
+        const accounts = loadRegisteredAccounts();
+        const peerAcc = accounts.find((a) => normalizeHandle(a.username) === normalizeHandle(thread.peerHandle));
+        if (peerAcc?.state) {
+          const myHandle = normalizeHandle(appState.currentUser.username);
+          const pairId = `dm-${[myHandle, normalizeHandle(thread.peerHandle)].sort().join('__')}`;
+          peerAcc.state.chatThreads = peerAcc.state.chatThreads || [];
+          let peerThread = peerAcc.state.chatThreads.find((pt) => pt.id === pairId || normalizeHandle(pt.peerHandle) === myHandle);
+          if (!peerThread) {
+            peerThread = {
+              id: pairId,
+              peerHandle: myHandle,
+              name: appState.currentUser.name,
+              avatar: appState.currentUser.avatar,
+              time: nowLabel,
+              unread: 0,
+              messages: []
+            };
+            peerAcc.state.chatThreads.unshift(peerThread);
+          }
+          peerThread.name = appState.currentUser.name;
+          peerThread.avatar = appState.currentUser.avatar;
+          peerThread.time = nowLabel;
+          peerThread.unread = (peerThread.unread || 0) + 1;
+          peerThread.messages.push({ sender: 'them', senderHandle: myHandle, text, time: nowLabel });
+          saveRegisteredAccounts(accounts);
+        }
+      }
+
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      openChatThread(activeChatThreadId);
+    }
+
+    function renderNotificationsList() {
+      const wrap = document.getElementById('inbox-notifications-view');
+      const list = appState.notificationsList || [];
+      wrap.innerHTML = list.length ? list.map((n) => `
+        <div class="p-3 rounded-2xl bg-loop-50/70 dark:bg-slate-800/70 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl ${n.color || 'bg-loop-100 text-loop-700'} flex items-center justify-center shrink-0">
+            <i data-lucide="${n.icon || 'bell'}" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-semibold text-slate-800 dark:text-slate-100">${n.text}</div>
+            <div class="text-[10px] text-slate-500">${n.time}</div>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs text-slate-400 text-center py-6">No notifications yet.</p>';
+      lucide.createIcons();
+    }
+
+    function updateUnreadBadge() {
+      const totalUnread = (appState.chatThreads || []).reduce((acc, t) => acc + (t.unread || 0), 0);
+      const badge = document.getElementById('msg-badge');
+      if (badge) {
+        badge.textContent = String(totalUnread);
+        badge.classList.toggle('hidden', totalUnread <= 0);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // PROFILE TABS (POSTS, LOOPS, MEMORIES, SAVED)
+    // -----------------------------------------------------------------------
+    function setProfileTab(tab) {
+      activeProfileTab = tab;
+      document.querySelectorAll('.prof-tab-btn').forEach((btn) => {
+        const active = btn.dataset.profTab === tab;
+        btn.classList.toggle('text-loop-700', active);
+        btn.classList.toggle('dark:text-loop-300', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('border-loop-700', active);
+        btn.classList.toggle('text-slate-500', !active);
+        btn.classList.toggle('dark:text-slate-400', !active);
+        btn.classList.toggle('font-semibold', !active);
+        btn.classList.toggle('border-transparent', !active);
+      });
+      renderProfileTab();
+    }
+
+    function renderProfileTab() {
+      const container = document.getElementById('profile-tab-content');
+      if (!container) return;
+
+      if (activeProfileTab === 'posts') {
+        const myPosts = (appState.feedPosts || []).filter((p) => isOwnedByCurrentUser(p.authorHandle));
+        container.innerHTML = myPosts.length ? `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${myPosts.map((p) => `
+              <div class="p-3.5 rounded-2xl bg-loop-50/60 dark:bg-slate-800/60 border border-loop-100 dark:border-slate-700 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${getIntentMeta(p.intent).badgeClass}">${p.intent}</span>
+                  <button type="button" onclick="deleteFeedPost('${p.id}')" class="text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 p-1 rounded-lg" title="Delete Post">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <p class="text-xs text-slate-700 dark:text-slate-200 line-clamp-2">${p.text}</p>
+                ${p.image ? `<img src="${p.image}" alt="Post" class="w-full h-28 object-cover rounded-xl">` : ''}
+              </div>
+            `).join('')}
+          </div>
+        ` : '<p class="text-xs text-slate-400 text-center py-6">You have not published any posts yet.</p>';
+      } else if (activeProfileTab === 'loops') {
+        const myLoops = (appState.loopPlans || []).filter((l) => l.isJoined || isOwnedByCurrentUser(l.creatorHandle));
+        container.innerHTML = myLoops.length ? `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${myLoops.map((l) => `
+              <div onclick="openLoopDetail('${l.id}')" class="cursor-pointer p-3 rounded-2xl bg-loop-50/60 dark:bg-slate-800/60 border border-loop-100 dark:border-slate-700 hover:border-loop-400 flex items-center gap-3 transition">
+                <img src="${l.heroImage}" alt="${l.title}" class="w-14 h-14 rounded-xl object-cover shrink-0">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-900 dark:text-white truncate">${l.title}</div>
+                  <div class="text-[11px] text-slate-500 truncate">${l.dateTime}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : '<p class="text-xs text-slate-400 text-center py-6">No Loop Plans joined yet.</p>';
+      } else if (activeProfileTab === 'memories') {
+        const allMemories = [];
+        (appState.loopPlans || []).forEach((l) => {
+          (l.memories || []).forEach((m) => allMemories.push({ ...m, loopId: l.id, loopTitle: l.title }));
+        });
+        container.innerHTML = allMemories.length ? `
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            ${allMemories.map((m) => `
+              <div class="relative rounded-2xl overflow-hidden border border-loop-100 dark:border-slate-700">
+                <img src="${m.url}" alt="${m.caption || 'Memory'}" class="w-full h-28 object-cover">
+                ${isOwnedByCurrentUser(m.contributorHandle) ? `
+                  <button type="button" onclick="deleteMemoryItem('${m.loopId}', '${m.id}')" title="Delete Memory" class="absolute top-1.5 right-1.5 p-1 rounded-full bg-black/65 hover:bg-rose-600 text-white">
+                    <i data-lucide="trash-2" class="w-3 h-3"></i>
+                  </button>
+                ` : ''}
+                <div class="p-2 bg-loop-50 dark:bg-slate-800 text-[11px] font-medium truncate">${m.caption || m.loopTitle}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : '<p class="text-xs text-slate-400 text-center py-6">No Memory Merge photos yet.</p>';
+      } else {
+        const savedPosts = (appState.feedPosts || []).filter((p) => p.saved);
+        container.innerHTML = savedPosts.length ? `
+          <div class="space-y-2.5">
+            ${savedPosts.map((p) => `
+              <div class="p-3 rounded-2xl bg-loop-50/60 dark:bg-slate-800/60 border border-loop-100 dark:border-slate-700 flex items-center justify-between gap-3">
+                <p class="text-xs text-slate-700 dark:text-slate-200 line-clamp-1">${p.text}</p>
+                <button type="button" onclick="togglePostSave('${p.id}')" class="text-xs font-semibold text-loop-700 dark:text-loop-300 shrink-0">Unsave</button>
+              </div>
+            `).join('')}
+          </div>
+        ` : '<p class="text-xs text-slate-400 text-center py-6">No saved posts yet.</p>';
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleCommunityJoin(comId) {
+      const com = (appState.communitiesData || []).find((c) => c.id === comId);
+      if (!com) return;
+      com.joined = !com.joined;
+      persistState();
+      renderExplore();
+      showToast(com.joined ? `Joined ${com.name} community` : `Left ${com.name} community`);
+    }
+
+    // -----------------------------------------------------------------------
+    // LOOP PLANS, CHECKLISTS & MEMORY MERGE
+    // -----------------------------------------------------------------------
+    function setLoopsTabFilter(tab) {
+      activeLoopsTab = tab;
+      document.querySelectorAll('.loop-tab-btn').forEach((btn) => {
+        const active = btn.dataset.loopTab === tab;
+        btn.classList.toggle('bg-loop-700', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('dark:bg-slate-800', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+      });
+      renderLoopsScreen();
+    }
+
+    function renderLoopsScreen() {
+      const container = document.getElementById('loops-list-container');
+      if (!container) return;
+
+      const loops = (appState.loopPlans || []).filter((l) => {
+        if (activeLoopsTab === 'JOINED') return Boolean(l.isJoined);
+        if (activeLoopsTab === 'COMPLETED') return l.status === 'COMPLETED';
+        return true;
+      });
+
+      if (!loops.length) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-[#181526] rounded-3xl p-8 text-center border border-loop-100 dark:border-slate-800">
+            <p class="text-sm font-bold text-slate-800 dark:text-white">No Loop Plans here yet</p>
+            <p class="text-xs text-slate-500 mt-1">Tap "New Loop Plan" to create an event or meetup.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = loops.map((loop) => {
+        const isCompleted = loop.status === 'COMPLETED';
+        const canDelete = isOwnedByCurrentUser(loop.creatorHandle);
+        const badgeClass = isCompleted
+          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+          : 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300';
+        const creatorAvatar = canDelete
+          ? appState.currentUser.avatar
+          : ((loop.avatars && loop.avatars[0]) || 'https://placehold.co/100x100/6D28D9/FFFFFF?text=U');
+
+        return `
+          <div class="bg-white dark:bg-[#181526] rounded-3xl overflow-hidden shadow-card border border-loop-100/80 dark:border-slate-800 flex flex-col">
+            <div class="relative h-36">
+              <img src="${loop.heroImage || 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80'}" alt="${loop.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x400/EDE9FE/5B21B6?text=Loop+Plan'">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold ${badgeClass}">${isCompleted ? 'Completed' : 'Open Plan'}</span>
+              ${canDelete ? `
+                <button type="button" onclick="deleteLoopPlan('${loop.id}')" title="Delete Your Loop Plan" class="absolute top-3 right-3 p-1.5 rounded-full bg-black/60 hover:bg-rose-600 text-white transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              ` : ''}
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">${loop.title}</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${loop.dateTime} • ${loop.location}</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 line-clamp-2">${loop.description || ''}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <img src="${creatorAvatar}" alt="${loop.creator}" class="w-6 h-6 rounded-full object-cover ring-2 ring-white dark:ring-[#181526]">
+                  <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">${loop.creator}</span>
+                </div>
+                <button type="button" onclick="openLoopDetail('${loop.id}')" class="px-3.5 py-1.5 rounded-xl loop-purple-btn text-white text-xs font-bold transition">${isCompleted ? 'Memories' : 'Open Plan'}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function deleteLoopPlan(loopId) {
+      const target = (appState.loopPlans || []).find((l) => l.id === loopId);
+      if (target && !isOwnedByCurrentUser(target.creatorHandle)) {
+        showToast(`Only ${target.creator} can delete their own Loop Plan`);
+        return;
+      }
+      appState.loopPlans = (appState.loopPlans || []).filter((l) => l.id !== loopId);
+      appState.feedPosts = (appState.feedPosts || []).filter((p) => p.loopId !== loopId);
+      appState.currentUser.postsCount = appState.feedPosts.filter((p) => isOwnedByCurrentUser(p.authorHandle)).length;
+      if (activeLoopDetailId === loopId) closeLoopDetail();
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      syncCurrentUserUI();
+      renderLoopsScreen();
+      renderFeed();
+      renderProfileTab();
+      showToast('Loop Plan deleted');
+    }
+
+    function openLoopDetail(loopId) {
+      const loop = (appState.loopPlans || []).find((l) => l.id === loopId);
+      if (!loop) return;
+      activeLoopDetailId = loopId;
+
+      const checklist = loop.checklist || [];
+      const memories = loop.memories || [];
+
+      document.getElementById('loop-detail-body').innerHTML = `
+        <div class="rounded-2xl overflow-hidden border border-loop-100 dark:border-slate-800">
+          <img src="${loop.heroImage || 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80'}" alt="${loop.title}" class="w-full h-48 object-cover">
+        </div>
+
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="font-display font-extrabold text-lg text-slate-900 dark:text-white">${loop.title}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${loop.dateTime} • ${loop.location}</p>
+          </div>
+          <button type="button" onclick="toggleLoopStatus('${loop.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${loop.status === 'COMPLETED' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-loop-100 text-loop-800 dark:bg-loop-900/60 dark:text-loop-200'}">
+            ${loop.status === 'COMPLETED' ? 'Completed ✓' : 'Mark Complete'}
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${loop.description || ''}</p>
+
+        <!-- Shared Checklist -->
+        <div class="bg-white dark:bg-[#181526] rounded-2xl p-4 border border-loop-100 dark:border-slate-800 space-y-2.5">
+          <div class="font-display font-bold text-xs uppercase tracking-wider text-loop-700 dark:text-loop-300">Preparation Checklist</div>
+          <div class="space-y-2">
+            ${checklist.map((item) => `
+              <label class="flex items-center justify-between gap-2 text-xs text-slate-700 dark:text-slate-200 cursor-pointer">
+                <span class="flex items-center gap-2.5">
+                  <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleChecklistItem('${loop.id}', '${item.id}')" class="w-4 h-4 accent-loop-700 rounded">
+                  <span class="${item.checked ? 'line-through text-slate-400' : ''}">${item.text}</span>
+                </span>
+                <button type="button" onclick="deleteChecklistItem('${loop.id}', '${item.id}')" class="text-slate-400 hover:text-rose-500 p-1">
+                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+              </label>
+            `).join('')}
+          </div>
+          <form onsubmit="addLoopChecklistItem(event, '${loop.id}')" class="flex items-center gap-2 pt-1">
+            <input id="loop-new-check-input" type="text" placeholder="Add checklist item..." class="flex-1 px-3 py-2 rounded-xl bg-loop-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-loop-500">
+            <button type="submit" class="px-3 py-2 rounded-xl loop-purple-btn text-white text-xs font-bold">Add</button>
+          </form>
+        </div>
+
+        <!-- Memory Merge Album -->
+        <div class="bg-white dark:bg-[#181526] rounded-2xl p-4 border border-loop-100 dark:border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="font-display font-bold text-xs uppercase tracking-wider text-loop-700 dark:text-loop-300">Memory Merge (${memories.length})</div>
+            <button type="button" onclick="triggerMemoryDeviceUpload('${loop.id}')" class="px-3 py-1.5 rounded-xl loop-purple-btn text-white text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+              <span>Add Photo</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            ${memories.map((m) => `
+              <div class="relative rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800 group">
+                <img src="${m.url}" alt="${m.caption || 'Memory'}" class="w-full h-24 object-cover">
+                ${isOwnedByCurrentUser(m.contributorHandle) ? `
+                  <button type="button" onclick="deleteMemoryItem('${loop.id}', '${m.id}')" title="Delete Your Memory" class="absolute top-1.5 right-1.5 p-1 rounded-full bg-black/65 hover:bg-rose-600 text-white">
+                    <i data-lucide="trash-2" class="w-3 h-3"></i>
+                  </button>
+                ` : ''}
+                <div class="p-1.5 text-[10px] font-medium truncate bg-loop-50 dark:bg-slate-800">${m.caption || 'Memory'}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('loop-detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeLoopDetail() {
+      document.getElementById('loop-detail-modal').classList.add('hidden');
+      activeLoopDetailId = null;
+    }
+
+    function toggleLoopStatus(loopId) {
+      const loop = (appState.loopPlans || []).find((l) => l.id === loopId);
+      if (!loop) return;
+      loop.status = loop.status === 'COMPLETED' ? 'OPEN' : 'COMPLETED';
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      renderLoopsScreen();
+      openLoopDetail(loopId);
+      showToast(loop.status === 'COMPLETED' ? 'Loop marked Completed!' : 'Loop reopened');
+    }
+
+    function toggleChecklistItem(loopId, itemId) {
+      const loop = (appState.loopPlans || []).find((l) => l.id === loopId);
+      const item = loop?.checklist?.find((c) => c.id === itemId);
+      if (!item) return;
+      item.checked = !item.checked;
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      openLoopDetail(loopId);
+    }
+
+    function deleteChecklistItem(loopId, itemId) {
+      const loop = (appState.loopPlans || []).find((l) => l.id === loopId);
+      if (!loop) return;
+      loop.checklist = (loop.checklist || []).filter((c) => c.id !== itemId);
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      openLoopDetail(loopId);
+    }
+
+    function addLoopChecklistItem(event, loopId) {
+      event.preventDefault();
+      const inp = document.getElementById('loop-new-check-input');
+      const text = inp?.value.trim();
+      if (!text) return;
+      const loop = (appState.loopPlans || []).find((l) => l.id === loopId);
+      if (!loop) return;
+      loop.checklist = loop.checklist || [];
+      loop.checklist.push({ id: `c-${Date.now()}`, text, checked: false });
+      inp.value = '';
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      openLoopDetail(loopId);
+    }
+
+    let pendingMemoryLoopId = null;
+    function triggerMemoryDeviceUpload(loopId) {
+      pendingMemoryLoopId = loopId;
+      const inp = document.getElementById('memory-device-file-input');
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    async function handleMemoryDeviceFile(event) {
+      const file = event.target.files?.[0];
+      const targetLoopId = pendingMemoryLoopId || activeLoopDetailId;
+      if (!file || !targetLoopId) return;
+      try {
+        const dataUrl = await compressImageFileToDataURL(file, 900, 0.84);
+        const loop = (appState.loopPlans || []).find((l) => l.id === targetLoopId);
+        if (!loop) return;
+        loop.memories = loop.memories || [];
+        loop.memories.unshift({
+          id: `m-${Date.now()}`,
+          contributor: appState.currentUser.name,
+          contributorHandle: normalizeHandle(appState.currentUser.username),
+          url: dataUrl,
+          caption: file.name.replace(/\.[^/.]+$/, '') || 'Shared Memory'
+        });
+        persistState();
+        upsertCurrentAccountIntoRegistry();
+        renderProfileTab();
+        openLoopDetail(targetLoopId);
+        showToast('Added photo to Memory Merge!');
+      } catch (err) {
+        showToast(err.message || 'Could not load memory photo');
+      }
+    }
+
+    function deleteMemoryItem(loopId, memoryId) {
+      const loop = (appState.loopPlans || []).find((l) => l.id === loopId);
+      const mem = loop?.memories?.find((m) => m.id === memoryId);
+      if (mem && !isOwnedByCurrentUser(mem.contributorHandle)) {
+        showToast(`Only ${mem.contributor} can delete their own memory`);
+        return;
+      }
+      if (!loop) return;
+      loop.memories = (loop.memories || []).filter((m) => m.id !== memoryId);
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      renderProfileTab();
+      openLoopDetail(loopId);
+      showToast('Memory photo removed');
+    }
+
+    // -----------------------------------------------------------------------
+    // CREATE POST MODAL (INTENT STEP + FORM STEP)
+    // -----------------------------------------------------------------------
+    function openCreateModal(intent = 'PLAN') {
+      selectedCreateIntent = intent;
+      draftPostImageUrl = '';
+      draftChecklistItems = ['Camera', 'Water Bottle', 'Good Mood 😊'];
+      document.getElementById('create-modal').classList.remove('hidden');
+      resetCreateStep();
+      selectCreateIntent(intent);
+      lucide.createIcons();
+    }
+
+    function closeCreateModal() {
+      document.getElementById('create-modal').classList.add('hidden');
+    }
+
+    function resetCreateStep() {
+      document.getElementById('create-step-1').classList.remove('hidden');
+      document.getElementById('create-step-2').classList.add('hidden');
+      document.getElementById('create-step-back-btn').classList.add('hidden');
+      document.getElementById('create-header-spacer').classList.remove('hidden');
+    }
+
+    function selectCreateIntent(intent) {
+      selectedCreateIntent = intent;
+      document.querySelectorAll('.intent-select-card').forEach((card) => {
+        const active = card.dataset.intentCard === intent;
+        card.classList.toggle('border-loop-600', active);
+        card.classList.toggle('ring-2', active);
+        card.classList.toggle('ring-loop-400', active);
+      });
+    }
+
+    function goToCreateForm() {
+      document.getElementById('create-step-1').classList.add('hidden');
+      document.getElementById('create-step-2').classList.remove('hidden');
+      document.getElementById('create-step-back-btn').classList.remove('hidden');
+      document.getElementById('create-header-spacer').classList.add('hidden');
+
+      const meta = getIntentMeta(selectedCreateIntent);
+      const isPlan = selectedCreateIntent === 'PLAN';
+      const isAsk = selectedCreateIntent === 'ASK';
+      const isOffer = selectedCreateIntent === 'OFFER';
+
+      document.getElementById('create-step-2').innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${meta.badgeClass}">${meta.label} Intent</span>
+          <span class="text-[11px] text-slate-400">Posting as ${appState.currentUser.name}</span>
+        </div>
+
+        ${isPlan ? `
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Loop Plan Title *</label>
+            <input id="draft-plan-title" type="text" placeholder="e.g., Sunday Morning Coffee & Sketch" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-loop-200 dark:border-slate-700 text-sm">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Date & Time</label>
+              <input id="draft-plan-datetime" type="text" value="Sun • 7:00 AM" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-loop-200 dark:border-slate-700 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Location</label>
+              <input id="draft-plan-location" type="text" value="Tirupati" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-loop-200 dark:border-slate-700 text-sm">
+            </div>
+          </div>
+        ` : ''}
+
+        ${isAsk ? `
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Question Headline *</label>
+            <input id="draft-question-title" type="text" placeholder="What do you want to ask?" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-loop-200 dark:border-slate-700 text-sm">
+          </div>
+        ` : ''}
+
+        ${isOffer ? `
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Skill or Help Offered *</label>
+            <input id="draft-skill-title" type="text" placeholder="e.g., Frontend Code Review or Camera Gear" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-loop-200 dark:border-slate-700 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Availability</label>
+            <input id="draft-skill-avail" type="text" placeholder="Weekends • Evenings" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-loop-200 dark:border-slate-700 text-sm">
+          </div>
+        ` : ''}
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Details / Caption *</label>
+          <textarea id="draft-post-text" rows="3" placeholder="Write your post details..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-loop-200 dark:border-slate-700 text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Tags (comma separated)</label>
+          <input id="draft-post-tags" type="text" value="#LOOP, #Tirupati" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-loop-200 dark:border-slate-700 text-sm">
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-800/70 border border-loop-100 dark:border-slate-700 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Photo from Device</span>
+            <label for="draft-post-file-input" class="px-3 py-1.5 rounded-xl loop-purple-btn text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Choose Photo</span>
+            </label>
+            <input id="draft-post-file-input" type="file" accept="image/*" onchange="handleDraftPostFile(event)" class="hidden">
+          </div>
+          <img id="draft-post-preview" src="" alt="Post preview" class="hidden w-full h-40 object-cover rounded-xl">
+        </div>
+
+        <button type="button" onclick="publishNewPost()" class="w-full py-3.5 rounded-2xl loop-purple-btn text-white font-display font-bold text-sm shadow-float transition">
+          Publish Post
+        </button>
+      `;
+
+      lucide.createIcons();
+    }
+
+    async function handleDraftPostFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        draftPostImageUrl = await compressImageFileToDataURL(file, 900, 0.84);
+        const img = document.getElementById('draft-post-preview');
+        if (img) {
+          img.src = draftPostImageUrl;
+          img.classList.remove('hidden');
+        }
+      } catch (err) {
+        showToast(err.message || 'Could not load image');
+      }
+    }
+
+    function publishNewPost() {
+      const text = document.getElementById('draft-post-text')?.value.trim();
+      if (!text) {
+        showToast('Please enter post details');
+        return;
+      }
+
+      const rawTags = (document.getElementById('draft-post-tags')?.value || '')
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean)
+        .map((t) => (t.startsWith('#') ? t : `#${t}`));
+
+      const u = appState.currentUser;
+      const myHandle = normalizeHandle(u.username);
+      let createdLoopId = null;
+
+      if (selectedCreateIntent === 'PLAN') {
+        const planTitle = document.getElementById('draft-plan-title')?.value.trim() || 'New Loop Plan';
+        const dateTime = document.getElementById('draft-plan-datetime')?.value.trim() || 'Upcoming Weekend';
+        const location = document.getElementById('draft-plan-location')?.value.trim() || 'Tirupati';
+        createdLoopId = `loop-${Date.now()}`;
+
+        appState.loopPlans.unshift({
+          id: createdLoopId,
+          title: planTitle,
+          location,
+          dateTime,
+          description: text,
+          heroImage: draftPostImageUrl || 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80',
+          creator: u.name,
+          creatorHandle: myHandle,
+          capacity: 10,
+          isJoined: true,
+          status: 'OPEN',
+          avatars: [u.avatar],
+          checklist: draftChecklistItems.map((cText, idx) => ({ id: `c-${Date.now()}-${idx}`, text: cText, checked: false })),
+          memories: []
+        });
+      }
+
+      const newPost = {
+        id: `post-${Date.now()}`,
+        intent: selectedCreateIntent,
+        loopId: createdLoopId,
+        authorName: u.name,
+        authorHandle: `@${myHandle}`,
+        authorAvatar: u.avatar,
+        timeAgo: 'Just now',
+        location: selectedCreateIntent === 'PLAN' ? (document.getElementById('draft-plan-location')?.value.trim() || 'Tirupati') : 'Tirupati',
+        questionTitle: selectedCreateIntent === 'ASK' ? (document.getElementById('draft-question-title')?.value.trim() || '') : '',
+        skillTitle: selectedCreateIntent === 'OFFER' ? (document.getElementById('draft-skill-title')?.value.trim() || '') : '',
+        availability: selectedCreateIntent === 'OFFER' ? (document.getElementById('draft-skill-avail')?.value.trim() || '') : '',
+        text,
+        image: draftPostImageUrl,
+        tags: rawTags.length ? rawTags : [`#${selectedCreateIntent}`],
+        likes: 0,
+        liked: false,
+        saved: false,
+        shares: 0,
+        comments: []
+      };
+
+      appState.feedPosts.unshift(newPost);
+      appState.currentUser.postsCount = appState.feedPosts.filter((p) => isOwnedByCurrentUser(p.authorHandle)).length;
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      syncCurrentUserUI();
+      closeCreateModal();
+      setFeedFilter('ALL');
+      renderLoopsScreen();
+      renderProfileTab();
+      showToast('Published to your feed!');
+    }
+
+    // -----------------------------------------------------------------------
+    // COMMENTS MODAL
+    // -----------------------------------------------------------------------
+    function openCommentsModal(postId) {
+      activeCommentsPostId = postId;
+      const post = (appState.feedPosts || []).find((p) => p.id === postId);
+      if (!post) return;
+      document.getElementById('comments-modal-title').textContent = `Notes • ${post.authorName}`;
+      renderCommentsList(post);
+      document.getElementById('comments-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeCommentsModal() {
+      document.getElementById('comments-modal').classList.add('hidden');
+      activeCommentsPostId = null;
+    }
+
+    function renderCommentsList(post) {
+      const wrap = document.getElementById('comments-list-body');
+      const comments = post.comments || [];
+      wrap.innerHTML = comments.length ? comments.map((cm) => {
+        const canDel = isOwnedByCurrentUser(cm.authorHandle);
+        return `
+          <div class="p-3 rounded-2xl bg-loop-50/70 dark:bg-slate-800/70 flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-slate-900 dark:text-white">${cm.author || appState.currentUser.name}</div>
+              <p class="text-xs text-slate-700 dark:text-slate-200 mt-0.5">${cm.text}</p>
+            </div>
+            ${canDel ? `
+              <button type="button" onclick="deletePostComment('${post.id}', '${cm.id}')" title="Delete Note" class="text-slate-400 hover:text-rose-500 p-1">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('') : '<p class="text-xs text-slate-400 text-center py-6">No notes on this post yet.</p>';
+      lucide.createIcons();
+    }
+
+    function submitPostComment(event) {
+      event.preventDefault();
+      const inp = document.getElementById('new-comment-input');
+      const text = inp?.value.trim();
+      if (!text || !activeCommentsPostId) return;
+      const post = (appState.feedPosts || []).find((p) => p.id === activeCommentsPostId);
+      if (!post) return;
+      post.comments = post.comments || [];
+      post.comments.push({
+        id: `cm-${Date.now()}`,
+        author: appState.currentUser.name,
+        authorHandle: normalizeHandle(appState.currentUser.username),
+        text,
+        isHelpful: true
+      });
+      inp.value = '';
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      renderCommentsList(post);
+      renderFeed();
+    }
+
+    function deletePostComment(postId, commentId) {
+      const post = (appState.feedPosts || []).find((p) => p.id === postId);
+      if (!post) return;
+      post.comments = (post.comments || []).filter((c) => c.id !== commentId);
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      renderCommentsList(post);
+      renderFeed();
+    }
+
+    // -----------------------------------------------------------------------
+    // SPLASH, SAFETY, IMAGE COMPRESSION, THEME & TOAST
+    // -----------------------------------------------------------------------
+    function openSplashModal() {
+      document.getElementById('splash-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeSplashModal() {
+      document.getElementById('splash-modal').classList.add('hidden');
+    }
+
+    function openSafetyModal(targetName) {
+      document.getElementById('safety-modal-title').textContent = `Safety • ${targetName}`;
+      document.getElementById('safety-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeSafetyModal() {
+      document.getElementById('safety-modal').classList.add('hidden');
+    }
+
+    function submitSafetyReport(actionText) {
+      closeSafetyModal();
+      showToast(actionText);
+    }
+
+    function compressImageFileToDataURL(file, maxDim = 900, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('Please select a valid image file'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read file from device'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image format'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      const icon = document.getElementById('theme-icon');
+      if (icon) {
+        icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+        lucide.createIcons();
+      }
+      showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+    }
+
+    function syncCurrentUserUI() {
+      const u = appState.currentUser;
+      const headerImg = document.getElementById('header-avatar-img');
+      if (headerImg) headerImg.src = u.avatar;
+
+      const profImg = document.getElementById('profile-avatar-img');
+      if (profImg) profImg.src = u.avatar;
+
+      const nameEl = document.getElementById('profile-display-name');
+      if (nameEl) nameEl.textContent = u.name;
+
+      const handleEl = document.getElementById('profile-username');
+      if (handleEl) handleEl.textContent = `@${u.username.replace(/^@/, '')}`;
+
+      const bioEl = document.getElementById('profile-bio');
+      if (bioEl) bioEl.textContent = u.bio;
+
+      const postsCountEl = document.getElementById('profile-posts-count');
+      if (postsCountEl) {
+        const ownCount = (appState.feedPosts || []).filter((p) => isOwnedByCurrentUser(p.authorHandle)).length;
+        postsCountEl.textContent = String(ownCount);
+      }
+
+      const followersEl = document.getElementById('profile-followers-count');
+      if (followersEl) followersEl.textContent = u.followersDisplay || String(u.followersNum || 1);
+
+      const followingEl = document.getElementById('profile-following-count');
+      if (followingEl) followingEl.textContent = String((u.followingHandles || []).length || u.followingNum || 0);
+
+      const interestsList = document.getElementById('profile-interests-list');
+      if (interestsList) {
+        interestsList.innerHTML = (u.interests || []).map((tag) => `
+          <span class="px-2.5 py-0.5 rounded-full bg-loop-50 dark:bg-loop-900/50 text-loop-700 dark:text-loop-300 text-xs font-medium">#${tag.replace(/^#/, '')}</span>
+        `).join('');
+      }
+    }
+
+    function navigateTo(screenName, focusSearch = false) {
+      const screens = ['home', 'explore', 'loops', 'profile'];
+      screens.forEach((s) => {
+        const el = document.getElementById(`screen-${s}`);
+        if (el) el.classList.toggle('hidden', s !== screenName);
+      });
+
+      document.querySelectorAll('.top-nav-btn').forEach((btn) => {
+        const active = btn.dataset.nav === screenName;
+        btn.classList.toggle('bg-loop-700', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+      });
+
+      document.querySelectorAll('.bottom-nav-item').forEach((btn) => {
+        const active = btn.dataset.nav === screenName;
+        btn.classList.toggle('text-loop-700', active);
+        btn.classList.toggle('dark:text-loop-400', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-slate-500', !active);
+        btn.classList.toggle('dark:text-slate-400', !active);
+      });
+
+      if (screenName === 'home') renderFeed();
+      if (screenName === 'explore') {
+        renderExplore();
+        if (focusSearch) {
+          setTimeout(() => document.getElementById('explore-search-input')?.focus(), 80);
+        }
+      }
+      if (screenName === 'loops') renderLoopsScreen();
+      if (screenName === 'profile') {
+        syncCurrentUserUI();
+        renderProfileTab();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function setFeedFilter(intent) {
+      activeFeedFilter = intent;
+      document.querySelectorAll('.feed-filter-pill').forEach((btn) => {
+        const active = btn.dataset.feedFilter === intent;
+        btn.classList.toggle('bg-loop-700', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('dark:bg-slate-800', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+      });
+      renderFeed();
+    }
+
+    function getIntentMeta(intent) {
+      const map = {
+        SHARE: { label: 'Share', badgeClass: 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300', icon: 'send' },
+        ASK: { label: 'Ask', badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300', icon: 'help-circle' },
+        OFFER: { label: 'Offer', badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300', icon: 'heart-handshake' },
+        PLAN: { label: 'Plan', badgeClass: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300', icon: 'calendar-plus' },
+        LEARN: { label: 'Learn', badgeClass: 'bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-950 dark:text-fuchsia-300', icon: 'graduation-cap' }
+      };
+      return map[intent] || map.SHARE;
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('feed-container');
+      if (!container) return;
+
+      const posts = (appState.feedPosts || []).filter((p) => activeFeedFilter === 'ALL' || p.intent === activeFeedFilter);
+      if (!posts.length) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-[#181526] rounded-3xl p-8 text-center border border-loop-100 dark:border-slate-800">
+            <p class="text-sm font-bold text-slate-800 dark:text-white">No posts for this intent yet</p>
+            <p class="text-xs text-slate-500 mt-1">Create one or switch back to All Feed.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = posts.map((post) => {
+        const meta = getIntentMeta(post.intent);
+        const linkedLoop = post.loopId ? (appState.loopPlans || []).find((l) => l.id === post.loopId) : null;
+        const canDelete = isOwnedByCurrentUser(post.authorHandle);
+        const displayAvatar = canDelete ? appState.currentUser.avatar : post.authorAvatar;
+        const displayAuthor = canDelete ? appState.currentUser.name : post.authorName;
+
+        return `
+          <article class="bg-white dark:bg-[#181526] rounded-3xl p-4 sm:p-5 shadow-card border border-loop-100/80 dark:border-slate-800 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" onclick="${canDelete ? "navigateTo('profile')" : `openPrivateChatWith('${normalizeHandle(post.authorHandle)}')`}" class="flex items-center gap-3 text-left group">
+                <img src="${displayAvatar}" alt="${displayAuthor}" class="w-10 h-10 rounded-full object-cover ring-2 ring-loop-100 dark:ring-slate-700" onerror="this.src='https://placehold.co/100x100/6D28D9/FFFFFF?text=U'">
+                <div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-loop-700 transition">${displayAuthor}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">${post.authorHandle || ''} • ${post.timeAgo || 'Just now'}${post.location ? ` • ${post.location}` : ''}</div>
+                </div>
+              </button>
+
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1 ${meta.badgeClass}">
+                  <i data-lucide="${meta.icon}" class="w-3 h-3"></i>
+                  <span>${meta.label}</span>
+                </span>
+                ${canDelete ? `
+                  <button type="button" onclick="deleteFeedPost('${post.id}')" title="Delete Your Post" class="p-1.5 rounded-full text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                ` : `
+                  <span title="Protected — only ${displayAuthor} can delete" class="p-1.5 rounded-full text-slate-400">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                  </span>
+                `}
+              </div>
+            </div>
+
+            ${post.questionTitle ? `<h3 class="font-display font-bold text-sm text-amber-900 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-3.5 py-2 rounded-2xl">${post.questionTitle}</h3>` : ''}
+            ${post.skillTitle ? `
+              <div class="bg-emerald-50 dark:bg-emerald-950/40 px-3.5 py-2.5 rounded-2xl">
+                <div class="font-display font-bold text-sm text-emerald-900 dark:text-emerald-300">${post.skillTitle}</div>
+                ${post.availability ? `<div class="text-[11px] text-emerald-700 dark:text-emerald-400 mt-0.5">Availability: ${post.availability}</div>` : ''}
+              </div>
+            ` : ''}
+
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${post.text}</p>
+
+            ${post.image ? `
+              <div class="rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800">
+                <img src="${post.image}" alt="Post media" class="w-full max-h-96 object-cover" onerror="this.src='https://placehold.co/800x450/EDE9FE/5B21B6?text=LOOP+Social'">
+              </div>
+            ` : ''}
+
+            ${linkedLoop ? `
+              <div class="p-3.5 rounded-2xl bg-loop-50/90 dark:bg-loop-950/40 border border-loop-200/70 dark:border-loop-800/70 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-loop-900 dark:text-loop-200 truncate">${linkedLoop.title}</div>
+                  <div class="text-[11px] text-slate-600 dark:text-slate-400 truncate">${linkedLoop.dateTime} • ${linkedLoop.location}</div>
+                </div>
+                <button type="button" onclick="openLoopDetail('${linkedLoop.id}')" class="px-3.5 py-2 rounded-xl loop-purple-btn text-white text-xs font-bold shrink-0">View Plan →</button>
+              </div>
+            ` : ''}
+
+            ${(post.tags || []).length ? `
+              <div class="flex flex-wrap gap-1.5">
+                ${post.tags.map((t) => `<span class="text-[11px] font-semibold text-loop-600 dark:text-loop-400">${t.startsWith('#') ? t : `#${t}`}</span>`).join('')}
+              </div>
+            ` : ''}
+
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+              <div class="flex items-center gap-4">
+                <button type="button" onclick="togglePostLike('${post.id}', this)" class="flex items-center gap-1.5 font-semibold ${post.liked ? 'text-rose-600' : 'hover:text-rose-600'} transition">
+                  <i data-lucide="heart" class="w-4 h-4 ${post.liked ? 'fill-rose-600 text-rose-600' : ''}"></i>
+                  <span>${post.likes || 0}</span>
+                </button>
+                <button type="button" onclick="openCommentsModal('${post.id}')" class="flex items-center gap-1.5 font-semibold hover:text-loop-700 transition">
+                  <i data-lucide="message-square" class="w-4 h-4"></i>
+                  <span>${(post.comments || []).length}</span>
+                </button>
+                <button type="button" onclick="shareFeedPost('${post.id}')" class="flex items-center gap-1.5 font-semibold hover:text-loop-700 transition">
+                  <i data-lucide="share-2" class="w-4 h-4"></i>
+                  <span>${post.shares || 0}</span>
+                </button>
+              </div>
+              <button type="button" onclick="togglePostSave('${post.id}')" class="p-1.5 rounded-lg hover:bg-loop-50 dark:hover:bg-slate-800 ${post.saved ? 'text-loop-700 dark:text-loop-400' : 'text-slate-400'} transition">
+                <i data-lucide="bookmark" class="w-4 h-4 ${post.saved ? 'fill-loop-700 text-loop-700' : ''}"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function togglePostLike(postId, btnEl) {
+      const post = appState.feedPosts.find((p) => p.id === postId);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes = Math.max(0, (post.likes || 0) + (post.liked ? 1 : -1));
+      if (btnEl) btnEl.classList.add('animate-pop');
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      renderFeed();
+    }
+
+    function togglePostSave(postId) {
+      const post = appState.feedPosts.find((p) => p.id === postId);
+      if (!post) return;
+      post.saved = !post.saved;
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      renderFeed();
+      renderProfileTab();
+      showToast(post.saved ? 'Saved to your profile' : 'Removed from saved');
+    }
+
+    function shareFeedPost(postId) {
+      const post = appState.feedPosts.find((p) => p.id === postId);
+      if (!post) return;
+      post.shares = (post.shares || 0) + 1;
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      renderFeed();
+      showToast('Post link ready to share');
+    }
+
+    function deleteFeedPost(postId) {
+      const idx = appState.feedPosts.findIndex((p) => p.id === postId);
+      if (idx === -1) return;
+      const target = appState.feedPosts[idx];
+      if (!isOwnedByCurrentUser(target.authorHandle)) {
+        showToast(`Only ${target.authorName} can delete their own post`);
+        return;
+      }
+      if (target.loopId) {
+        appState.loopPlans = appState.loopPlans.filter((l) => l.id !== target.loopId);
+      }
+      appState.feedPosts.splice(idx, 1);
+      appState.currentUser.postsCount = appState.feedPosts.filter((p) => isOwnedByCurrentUser(p.authorHandle)).length;
+      persistState();
+      upsertCurrentAccountIntoRegistry();
+      syncCurrentUserUI();
+      renderFeed();
+      renderLoopsScreen();
+      renderProfileTab();
+      showToast('Post deleted');
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = message;
+      banner.classList.remove('hidden');
+      lucide.createIcons();
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2600);
+    }
+
+    // -----------------------------------------------------------------------
+    // INITIALIZE ON PAGE LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      propagateCurrentUserToPastData('');
+      upsertCurrentAccountIntoRegistry();
+      syncCurrentUserUI();
+      renderStories();
+      renderFeed();
+      renderExplore();
+      renderLoopsScreen();
+      renderProfileTab();
+      updateUnreadBadge();
+      navigateTo('home');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
